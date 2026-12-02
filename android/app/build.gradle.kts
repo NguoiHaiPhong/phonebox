@@ -35,6 +35,11 @@ android {
     }
 
     buildTypes {
+        create("mouse") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".mouse"
+            versionNameSuffix = "-mouse"
+        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")

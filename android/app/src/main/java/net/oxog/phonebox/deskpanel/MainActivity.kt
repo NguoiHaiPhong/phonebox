@@ -67,6 +67,7 @@ import java.util.Locale
 class MainActivity : Activity(), SensorEventListener {
 
     private lateinit var web: WebView
+    private var pcMouse: PcMouse? = null
     /** False when Android could not start its WebView (#385): the activity then only shows why. */
     private val hasWeb get() = ::web.isInitialized
     private val panelLanguageTag = Regex("auto|[a-z]{2}(-[A-Za-z]{2,4})?")
@@ -805,6 +806,10 @@ class MainActivity : Activity(), SensorEventListener {
         // wake the agent started (standbyDismissKeyguard checks), never on a plain resume.
         standbyDismissKeyguard()
         web.onResume()
+        pcMouse = PcMouse(this, web, link).also {
+            (web.parent as ViewGroup).addView(it, ViewGroup.LayoutParams(-1, -1))
+            it.start()
+        }
         web.evaluateJavascript("window.onAppPause && window.onAppPause(false)", null) // the panel catches up at once
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
@@ -831,6 +836,8 @@ class MainActivity : Activity(), SensorEventListener {
     }
 
     override fun onPause() {
+        pcMouse?.let { it.stop(); (it.parent as? ViewGroup)?.removeView(it) }
+        pcMouse = null
         resumed = false
         link.searchesAutomatically = false
         PhoneMediaMonitor.onChange = null

@@ -160,6 +160,7 @@ AddMonitor<RuleEngine>(builder.Services);
 AddMonitor<ChargeGuard>(builder.Services);
 // the phone's microphone into a virtual cable (off by default)
 AddMonitor<PhoneMic>(builder.Services);
+builder.Services.AddSingleton<PcMouse>();
 builder.Services.AddHostedService<Tray>();
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
@@ -319,6 +320,10 @@ var gate = new RequestGate(Port, SameOrigins, usb, activeLanPort, configStore,
         && app.Services.GetRequiredService<SpotifyControl>().HasPendingState(ctx.Request.Query["state"]),
     app.Logger);
 app.UseWebSockets();
+// Native foreground panel input is reachable only through the authenticated USB tunnel.
+app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse) => mouse.Stream(context));
+app.MapGet("/api/pc-mouse/status", (PcMouse mouse) => Results.Json(new { mouse.Connected, mouse.Active }));
+app.MapPost("/api/pc-mouse/release", (PcMouse mouse) => { mouse.Release(); return Results.Ok(); });
 app.UseRouting();
 app.Use(gate.InvokeAsync);
 

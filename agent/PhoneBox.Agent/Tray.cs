@@ -19,9 +19,11 @@ public sealed class Tray : IHostedService
     private ApplicationContext? _ctx;
     private Control? _invoker;
     private NotifyIcon? _icon;
+    private readonly PcMouse _pcMouse;
 
-    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config)
+    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, PcMouse pcMouse)
     {
+        _pcMouse = pcMouse;
         SettingsUrl = endpoint.SettingsUrl;
         _life = life;
         _adb = adb;
@@ -76,6 +78,7 @@ public sealed class Tray : IHostedService
         _ = host.Handle;
         _invoker = host;
         _ctx = new ApplicationContext();
+        using var pcMouse = new PcMouseWindows(_pcMouse);
 
         using var iconStream = AppPaths.Resource("phonebox.ico");
         var status = new ToolStripMenuItem { Enabled = false };
@@ -95,6 +98,10 @@ public sealed class Tray : IHostedService
         var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(autostart);
+        var returnMouse = menu.Items.Add(pcMouse.Available
+            ? "Return mouse to Windows (Ctrl+Alt+F9)"
+            : "PC mouse unavailable (Ctrl+Alt+F9 is in use)", null, (_, _) => _pcMouse.Release());
+        returnMouse.Enabled = pcMouse.Available;
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
         menu.Opening += (_, _) =>

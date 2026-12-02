@@ -25,11 +25,12 @@ public sealed partial class UsbLink(int port, string pin)
     /// <summary>SHA-256 of the tunnel's TLS certificate (lower-case hex), which the app pins.</summary>
     public string Pin { get; } = pin;
 
-    public const string Package = "net.oxog.phonebox.deskpanel";
+    public static readonly string Package = Environment.GetEnvironmentVariable("PHONEBOX_MOUSE_BUILD") == "1"
+        ? "net.oxog.phonebox.deskpanel.mouse" : "net.oxog.phonebox.deskpanel";
     /// <summary>The content provider in the PhoneBox app that hands its USB key to the adb shell.</summary>
-    public const string KeyUri = "content://net.oxog.phonebox.deskpanel.usb/key";
+    public static readonly string KeyUri = $"content://{Package}.usb/key";
     /// <summary>Where the agent writes its certificate's fingerprint (insert, also DUMP only).</summary>
-    public const string PinUri = "content://net.oxog.phonebox.deskpanel.usb/pin";
+    public static readonly string PinUri = $"content://{Package}.usb/pin";
 
     private readonly ConcurrentDictionary<string, string> _keys = new(); // adb serial -> the key its app made
     private int _unknownKey;
@@ -78,7 +79,7 @@ public sealed partial class UsbLink(int port, string pin)
 
     /// <summary>What the phone may reach over USB: the Wi-Fi paths, its Wi-Fi pairing data, and the feed proxy.</summary>
     internal static bool Allowed(string method, PathString path) =>
-        Lan.AllowedOverLan(path) || (HttpMethods.IsGet(method) && (path == "/api/pair" || path == "/api/proxy"));
+        Lan.AllowedOverLan(path) || (HttpMethods.IsGet(method) && (path == "/api/pair" || path == "/api/proxy" || path == "/api/pc-mouse/stream"));
 
     /// <summary>The key in "adb shell content query" output ("Row: 0 key=…"), or null.</summary>
     internal static string? ParseKey(string output) =>
@@ -89,7 +90,11 @@ public sealed partial class UsbLink(int port, string pin)
     /// could have taken the provider name while an older PhoneBox without it was installed; the name can belong to one
     /// app only, so the app's own listing settles it. Output in any other shape counts as not the app's.
     /// </summary>
-    internal static bool OwnsKeyProvider(string dumpsys) => OwnedProvider().IsMatch(dumpsys);
+    internal static bool OwnsKeyProvider(string dumpsys) => Package == "net.oxog.phonebox.deskpanel"
+        ? OwnedProvider().IsMatch(dumpsys)
+        : Regex.IsMatch(dumpsys,
+            @"^\s*\[" + Regex.Escape(Package) + @"\.usb\]:\s*\r?\n\s*Provider\{[0-9a-f]+ "
+            + Regex.Escape(Package) + @"/net\.oxog\.phonebox\.deskpanel\.UsbKeyProvider\}", RegexOptions.Multiline);
 
     [GeneratedRegex(@"^\s*\[net\.oxog\.phonebox\.deskpanel\.usb\]:\s*\r?\n\s*Provider\{[0-9a-f]+ net\.oxog\.phonebox\.deskpanel/(?:\.|net\.oxog\.phonebox\.deskpanel\.)UsbKeyProvider\}", RegexOptions.Multiline)]
     private static partial Regex OwnedProvider();
