@@ -98,6 +98,22 @@ public sealed class Tray : IHostedService
         var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(autostart);
+        var mouseEdge = new ToolStripMenuItem("PhoneBox mouse position") { Enabled = pcMouse.Available };
+        foreach (var (edge, label) in new[] {
+            (PcMouseEdge.Left, "Left of Windows"),
+            (PcMouseEdge.Right, "Right of Windows"),
+            (PcMouseEdge.ShortcutOnly, "Shortcut only"),
+        })
+        {
+            var item = new ToolStripMenuItem(label) { Checked = pcMouse.Edge == edge };
+            item.Click += (_, _) =>
+            {
+                pcMouse.SetEdge(edge);
+                foreach (ToolStripMenuItem other in mouseEdge.DropDownItems) other.Checked = other == item;
+            };
+            mouseEdge.DropDownItems.Add(item);
+        }
+        menu.Items.Add(mouseEdge);
         var returnMouse = menu.Items.Add(pcMouse.Available
             ? "Return mouse to Windows (Ctrl+Alt+F9)"
             : "PC mouse unavailable (Ctrl+Alt+F9 is in use)", null, (_, _) => _pcMouse.Release());

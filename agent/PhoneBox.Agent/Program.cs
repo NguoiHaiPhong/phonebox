@@ -4,6 +4,11 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using PhoneBox.Agent;
 
+#if WINDOWS
+// Normalize native input and screen coordinates before any WinForms handle is created.
+System.Windows.Forms.Application.SetHighDpiMode(System.Windows.Forms.HighDpiMode.PerMonitorV2);
+#endif
+
 var endpoint = AgentEndpoint.FromArgs(args);
 var Port = endpoint.Port;
 string[] SameOrigins = [$"http://127.0.0.1:{Port}", $"http://localhost:{Port}"];
@@ -321,8 +326,13 @@ var gate = new RequestGate(Port, SameOrigins, usb, activeLanPort, configStore,
     app.Logger);
 app.UseWebSockets();
 // Native foreground panel input is reachable only through the authenticated USB tunnel.
-app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse) => mouse.Stream(context));
-app.MapGet("/api/pc-mouse/status", (PcMouse mouse) => Results.Json(new { mouse.Connected, mouse.Active }));
+app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse) =>
+{
+    if (context.Connection.LocalPort == usb.Port) return mouse.Stream(context);
+    context.Response.StatusCode = StatusCodes.Status404NotFound;
+    return Task.CompletedTask;
+});
+app.MapGet("/api/pc-mouse/status", (PcMouse mouse) => Results.Json(mouse.Status()));
 app.MapPost("/api/pc-mouse/release", (PcMouse mouse) => { mouse.Release(); return Results.Ok(); });
 app.UseRouting();
 app.Use(gate.InvokeAsync);

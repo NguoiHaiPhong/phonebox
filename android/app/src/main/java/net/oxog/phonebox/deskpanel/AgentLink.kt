@@ -364,6 +364,13 @@ class AgentLink(private val context: Context) {
         return usbRefusal
     }
 
+    internal fun usbStream(path: String, readTimeoutMs: Int): InputStream? {
+        val reply = usb("GET", path, readTimeoutMs) ?: return null
+        if (reply.code == 200) return reply.body
+        reply.body.close()
+        return null
+    }
+
     /**
      * Forwards a request (method + path with query) to the agent over the best available route. [readTimeoutMs]: how
      * long the agent may take to answer once connected; the panel passes its own deadline (see [panelReadTimeout]).

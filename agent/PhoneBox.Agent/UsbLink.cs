@@ -14,8 +14,8 @@ namespace PhoneBox.Agent;
 /// The app talks TLS to the tunnel and pins that certificate, so an app that took the phone's port 8765 before the
 /// tunnel never sees the key. Before both, the agent checks that the provider belongs to the PhoneBox app: an app
 /// that claimed the same provider name first must not be able to choose the key.
-/// With the key, the phone reaches the same paths as over Wi-Fi, plus the two only USB has: the Wi-Fi pairing data and
-/// the feed proxy.
+/// With the key, the phone reaches the same paths as over Wi-Fi, plus the Wi-Fi pairing data, the feed proxy and
+/// the PC mouse stream.
 /// </summary>
 public sealed partial class UsbLink(int port, string pin)
 {
@@ -77,7 +77,7 @@ public sealed partial class UsbLink(int port, string pin)
         return Allowed(method, path) ? Access.Allowed : Access.Forbidden;
     }
 
-    /// <summary>What the phone may reach over USB: the Wi-Fi paths, its Wi-Fi pairing data, and the feed proxy.</summary>
+    /// <summary>What the phone may reach over USB, including the additional native pairing, feed and mouse paths.</summary>
     internal static bool Allowed(string method, PathString path) =>
         Lan.AllowedOverLan(path) || (HttpMethods.IsGet(method) && (path == "/api/pair" || path == "/api/proxy" || path == "/api/pc-mouse/stream"));
 

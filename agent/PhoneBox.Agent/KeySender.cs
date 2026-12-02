@@ -227,6 +227,14 @@ public static class KeySender
         SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
     }
 
+    internal static bool MoveMouseAbsolute(int x, int y, nint marker)
+    {
+        const uint absoluteVirtualDesktop = 0x8000 | 0x4000 | 0x2000;
+        var input = MouseInput(x, y, 0, MOUSEEVENTF_MOVE | absoluteVirtualDesktop);
+        input.u.mi.dwExtraInfo = marker;
+        return SendInput(1, [input], Marshal.SizeOf<INPUT>()) == 1;
+    }
+
     public static void MouseClick()
     {
         if (TestMouseSink is not null) { TestMouseSink(new MouseCall("click", 0, 0, 0)); return; }

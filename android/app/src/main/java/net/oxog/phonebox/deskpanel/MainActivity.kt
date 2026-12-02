@@ -808,7 +808,6 @@ class MainActivity : Activity(), SensorEventListener {
         web.onResume()
         pcMouse = PcMouse(this, web, link).also {
             (web.parent as ViewGroup).addView(it, ViewGroup.LayoutParams(-1, -1))
-            it.start()
         }
         web.evaluateJavascript("window.onAppPause && window.onAppPause(false)", null) // the panel catches up at once
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
