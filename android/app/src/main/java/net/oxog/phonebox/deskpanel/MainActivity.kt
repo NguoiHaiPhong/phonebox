@@ -84,6 +84,7 @@ class MainActivity : Activity(), SensorEventListener {
     // Set first in onDestroy: dictation and stream callbacks already queued on the UI thread then skip the destroyed WebView.
     private var destroyed = false
     private val dictation by lazy { Dictation(this) { script -> if (!destroyed) web.evaluateJavascript(script, null) } }
+    private val deviceMonitor by lazy { DeviceMonitor(this) }
     private lateinit var link: AgentLink
     private lateinit var stream: AgentStream
     @Volatile private var resumed = false
@@ -841,6 +842,7 @@ class MainActivity : Activity(), SensorEventListener {
         link.searchesAutomatically = false
         PhoneMediaMonitor.onChange = null
         dictation.cancel(0) // the microphone is never left open behind another app or a dark screen
+        deviceMonitor.stop()
         sensors?.unregisterListener(this)
         stream.stop()
         // WebView.onPause() leaves JavaScript running: tell the panel to stop polling and refreshing while nobody sees it
@@ -863,6 +865,7 @@ class MainActivity : Activity(), SensorEventListener {
         standbyProbes.shutdownNow()
         fdChecks.shutdownNow()
         dictation.cancel(0)
+        deviceMonitor.stop()
         sensors?.unregisterListener(this)
         stream.stop()
         link.trackpadSocket.close()
@@ -1298,6 +1301,14 @@ class MainActivity : Activity(), SensorEventListener {
 
         @JavascriptInterface
         fun cancelListening(key: String, id: Int) { if (ok(key) && id > 0) dictation.cancel(id) }
+
+        /** DevCheck-style live Android hardware/system telemetry snapshot for the Device monitor widget. */
+        @JavascriptInterface
+        fun deviceInfo(key: String): String = if (ok(key)) deviceMonitor.snapshotJson(this@MainActivity) else "{}"
+
+        /** Enables or disables lightweight live sensor streaming while the Device monitor Sensors tab is open. */
+        @JavascriptInterface
+        fun setDeviceSensorsWatch(key: String, enabled: Boolean) { if (ok(key)) deviceMonitor.setSensorsWatch(enabled) }
     }
 
     companion object {

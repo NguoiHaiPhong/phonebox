@@ -12,7 +12,7 @@ const DEMO_NAMES = [
   '🎵 Music', '🎯 Status', '🌅 Ambient', '🌍 World', '✅ Daily', '💱 Markets', '📡 Feeds', '🍅 Focus',
   '🫁 Calm', '🕰️ Clock', '⚡ Automation', '🗓️ Planner', '🛏️ Nightstand', '🏖️ Weekend', '🎧 Deep work',
   '🧭 CodexBar', '🛠️ DevOps', '🎛️ Audio deck', '🎛️ Streaming deck', '🎛️ Meeting deck',
-  '🎛️ Development deck', '🎛️ Music deck', '🎛️ Computer controls',
+  '🎛️ Development deck', '🎛️ Music deck', '🎛️ Computer controls', '📱 Device monitor',
   // shortcut presets shown in the sample deck, and the ids the deck sample uses
   'terminal — Terminal', 'code — VS Code', 'browser — Browser', 'files — Files', 'music — Spotify',
   'chat — Discord', 'snip — Snip', 'taskmgr — Task Manager', 'mute — Mute', 'screenoff — Screen Off',
@@ -26,7 +26,7 @@ const DEMO_NAMES = [
   '0.9.16 (up to date)',
   // deck controls, radio slots and shortcut sample data the demo config carries
   'AI quotas', 'Deep work', 'Audio deck', 'Streaming deck', 'Meeting deck', 'Development deck',
-  'Music deck', 'Computer controls', 'Hacker News', 'Smart Stack', 'Workflow GitHub',
+  'Music deck', 'Computer controls', 'Device monitor', 'Hacker News', 'Smart Stack', 'Workflow GitHub',
   'Radio internet', 'Mixer OBS', 'Screen Off', 'Run tests', 'Web dev server', 'API dev server',
   'Mute in meeting', 'Raise hand',
   // placeholder paths shown as example values inside inputs
