@@ -25,7 +25,7 @@ public sealed class AdbReverseTests : IDisposable
     /// refuses it (an error line, exit code 1).</summary>
     private string FakeAdb(string[] devices, string reverseList, string? homeRefused, bool installed = true,
         string? reverseRefused = null, string? usbKey = null, string? appVersion = null, bool ownsProvider = true, int? sdk = null,
-        string? transportId = null, string? reverseSet = null, string stayOn = "3")
+        string? transportId = null, string? reverseSet = null, string stayOn = "3", bool? reverseListening = null)
     {
         if (OperatingSystem.IsWindows())
         {
@@ -38,6 +38,12 @@ public sealed class AdbReverseTests : IDisposable
                 "if \"%2\"==\"" + reverseRefused + "\" if \"%3\"==\"reverse\" if \"%4\"==\"--list\" (exit /b 1)",
                 "if \"%3\"==\"reverse\" if \"%4\"==\"tcp:8765\" " + (reverseSet switch { "hang" => "goto hold", "fail" => "(exit /b 1)", _ => "(exit /b 0)" }),
                 "if \"%4\"==\"getprop\" (" + (sdk is null ? "exit /b 0)" : "echo " + sdk + "& exit /b 0)"),
+                "if \"%4\"==\"cat\" if \"%5\"==\"/proc/net/tcp\" (" + (reverseListening switch
+                {
+                    true => "echo   sl  local_address rem_address   st& echo    1: 0100007F:223D 00000000:0000 0A 0:0& exit /b 0)",
+                    false => "echo   sl  local_address rem_address   st& echo    1: 0100007F:223D 0100007F:A65E 08 0:0& exit /b 0)",
+                    null => "exit /b 0)",
+                }),
                 "if \"%4\"==\"settings\" if \"%5\"==\"get\" if \"%6\"==\"global\" if \"%7\"==\"stay_on_while_plugged_in\" (echo " + stayOn + "& exit /b 0)",
                 "if \"%3\"==\"reverse\" if \"%4\"==\"--list\" (" + (reverseList.Length == 0 ? "exit /b 0)" : "echo " + reverseList + "& exit /b 0)"),
                 "if \"%4\"==\"pm\" (" + (installed ? "echo package:/data/app/base.apk& exit /b 0)" : "exit /b 1)"),
@@ -66,6 +72,12 @@ public sealed class AdbReverseTests : IDisposable
                 _ => "exit 0; fi",
             }),
             "if [ \"$4\" = getprop ]; then " + (sdk is null ? "" : "echo " + sdk + "; ") + "exit 0; fi",
+            "if [ \"$4\" = cat ] && [ \"$5\" = /proc/net/tcp ]; then " + (reverseListening switch
+            {
+                true => "printf '  sl  local_address rem_address   st\\n   1: 0100007F:223D 00000000:0000 0A 0:0\\n'; exit 0; fi",
+                false => "printf '  sl  local_address rem_address   st\\n   1: 0100007F:223D 0100007F:A65E 08 0:0\\n'; exit 0; fi",
+                null => "exit 0; fi",
+            }),
             "if [ \"$4\" = settings ] && [ \"$5\" = get ] && [ \"$6\" = global ] && [ \"$7\" = stay_on_while_plugged_in ]; then echo '" + stayOn + "'; exit 0; fi",
             "if [ \"$3\" = reverse ] && [ \"$4\" = --list ]; then " + (reverseList.Length == 0 ? "" : "echo '" + reverseList + "'; ") + "exit 0; fi",
             "if [ \"$4\" = pm ]; then " + (installed ? "echo package:/data/app/base.apk; exit 0; fi" : "exit 1; fi"),
@@ -1165,6 +1177,48 @@ public sealed class AdbReverseTests : IDisposable
         await Pass(); // the same transport id "1" as before the restart
         Assert.Equal(2, Calls().Count(c => c == rule));
         Assert.Equal(1, Calls().Count(c => c == wake)); // not again: an automatic restart at night must not light it up
+    }
+
+    [Fact]
+    public void ReversePortListeningParsesProcNetTcp()
+    {
+        const string listening = "  sl  local_address rem_address   st\n   1: 0100007F:223D 00000000:0000 0A 0:0\n";
+        const string closeWaitOnly = "  sl  local_address rem_address   st\n   1: 0100007F:223D 0100007F:A65E 08 0:0\n";
+        Assert.True(AdbReverse.ReversePortListening(listening));
+        Assert.False(AdbReverse.ReversePortListening(closeWaitOnly));
+        Assert.Null(AdbReverse.ReversePortListening(""));
+        Assert.Null(AdbReverse.ReversePortListening("Permission denied"));
+    }
+
+    /// <summary>
+    /// On Android 5 and 6 with an older adb binary that omits transport_id (e.g. adb 1.0.32), if adbd drops its
+    /// tcp:8765 listener after a timeout or USB hiccup, /proc/net/tcp detects the missing listener and silently
+    /// restores the reverse tunnel without waking the screen or calling "reverse --list".
+    /// </summary>
+    [Fact]
+    public async Task AnOldPhoneWithoutTransportIdRestoresDroppedReverseListenerQuietly()
+    {
+        var devices = new[] { "FAKE1" };
+        var path = Path.Combine(_dir, "config.json");
+        var fake = FakeAdb(devices, "", homeRefused: null, reverseRefused: "FAKE1", sdk: 21, transportId: null, reverseListening: true);
+        File.WriteAllText(path, JsonSerializer.Serialize(new { adbPath = fake, display = new { homeScreen = false, keepAwake = false, followComputerLock = false, openOnConnect = true } }));
+        using var adb = new AdbReverse(new ConfigStore(path), NullLogger<AdbReverse>.Instance);
+        var ensure = typeof(AdbReverse).GetMethod("Ensure", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        Task Pass() => (Task)ensure.Invoke(adb, [CancellationToken.None])!;
+        const string rule = "-s FAKE1 reverse tcp:8765 tcp:8765";
+        const string wake = "-s FAKE1 shell input keyevent KEYCODE_WAKEUP";
+
+        await Pass();
+        await Pass();
+        Assert.Equal(1, Calls().Count(c => c == rule));
+        Assert.Equal(1, Calls().Count(c => c == wake));
+
+        // Listener on port 8765 dropped while the device stayed listed without a transport_id.
+        FakeAdb(devices, "", homeRefused: null, reverseRefused: "FAKE1", sdk: 21, transportId: null, reverseListening: false);
+        await Pass();
+        Assert.Equal(2, Calls().Count(c => c == rule));
+        Assert.Equal(1, Calls().Count(c => c == wake)); // restored quietly without waking the screen
+        Assert.DoesNotContain("-s FAKE1 reverse --list", Calls());
     }
 
     /// <summary>A newer phone that lists no rule for this agent (the adb server restarted, or another agent took tcp:8765)

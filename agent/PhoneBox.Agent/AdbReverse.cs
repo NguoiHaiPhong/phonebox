@@ -805,6 +805,27 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     _reverseSet.Remove(d);
                     _setHere.Remove(d);
                 }
+                else if (_reverseSet.Contains(d))
+                {
+                    // Older adb binaries (e.g. 1.0.32) omit transport_id, and adbd on Android 5/6 can drop its
+                    // tcp:8765 listener after a USB hiccup or adb timeout while keeping the same device entry.
+                    // Checking /proc/net/tcp is read-only and never crashes adbd like "reverse --list".
+                    try
+                    {
+                        var tcp = await Adb(adb, ["-s", d, "shell", "cat", "/proc/net/tcp", "/proc/net/tcp6"], ct, anyExit: true);
+                        if (ReversePortListening(tcp) == false)
+                        {
+                            _reverseSet.Remove(d);
+                            _setHere.Remove(d);
+                        }
+                    }
+                    catch (Exception ex) when (ex is IOException or TimeoutException)
+                    {
+                        log.LogWarning("{Device}: could not verify adb reverse port ({Message})", d, ex.Message);
+                        unreachable.Add(d);
+                        continue;
+                    }
+                }
             }
             var ruled = listable ? HasOwnRule(list) : _reverseSet.Contains(d);
             var keyed = usb is null || KeyAskedRecently(d, usb.HasKey(d) && !refreshKeys ? KeyRefreshMs : KeyRetryMs);
@@ -838,6 +859,13 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             {
                 log.LogInformation("{Device}: adb reverse set again after the adb server restart", d);
                 _seen.Add(d);
+                continue;
+            }
+            // The phone stayed connected in this session while its reverse listener dropped (e.g. Android 5/6 after an
+            // adb timeout): restore the tunnel quietly without waking a sleeping screen or interrupting the panel.
+            if (!listable && _seen.Contains(d))
+            {
+                log.LogInformation("{Device}: adb reverse restored", d);
                 continue;
             }
             // A newly plugged-in phone must not light up while the computer is locked.
@@ -988,6 +1016,32 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
     internal static bool HasAnyRule(string list) => list.Split('\n')
         .Select(l => l.Split([' ', '\t', '\r'], StringSplitOptions.RemoveEmptyEntries))
         .Any(p => p.Length >= 2 && p[^2] == Rule);
+
+    /// <summary>
+    /// Parses /proc/net/tcp (and tcp6) output from an Android 5/6 device to check whether port 8765 (0x223D) has a
+    /// listening socket (state 0A). Returns true if listening, false if the table was read cleanly with no listener
+    /// on 8765, or null if /proc/net/tcp could not be read.
+    /// </summary>
+    internal static bool? ReversePortListening(string procNetTcp)
+    {
+        if (string.IsNullOrWhiteSpace(procNetTcp)) return null;
+        var hasHeader = false;
+        foreach (var raw in procNetTcp.Split('\n'))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0) continue;
+            if (!hasHeader && line.StartsWith("sl", StringComparison.Ordinal) && line.Contains("local_address", StringComparison.Ordinal))
+            {
+                hasHeader = true;
+                continue;
+            }
+            var parts = line.Split([' ', '\t', '\r'], StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length >= 4 && parts[1].EndsWith(":223D", StringComparison.OrdinalIgnoreCase)
+                && parts[3].Equals("0A", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return hasHeader ? false : null;
+    }
 
     /// <summary>
     /// True when "reverse --list" has this agent's rule: phone tcp:8765 to this agent's port. A rule left by an agent on
