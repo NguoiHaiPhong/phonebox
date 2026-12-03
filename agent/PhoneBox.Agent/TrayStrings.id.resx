@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox tidak dapat dimulai: port {0} dicadangkan oleh Windows. Memulai ulang komputer biasanya membebaskannya. Untuk melihat port yang dicadangkan, jalankan: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Posisi mouse PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Mati</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Pintasan saja (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Tepi kiri</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Tepi kanan</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Tepi atas</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Tepi bawah</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Sudut kiri atas</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Sudut kanan atas</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Sudut kiri bawah</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Sudut kanan bawah</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Rentang &amp; ukuran sudut…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Mouse PC mati</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Mouse PC tidak tersedia</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Pindahkan mouse ke PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Pindahkan mouse ke PhoneBox (pintasan dipakai)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Kembalikan mouse ke Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Kembalikan mouse ke Windows (pintasan dipakai)</value>
+    </data>
 </root>

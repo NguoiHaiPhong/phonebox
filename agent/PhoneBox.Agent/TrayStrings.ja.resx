@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox を起動できません: ポート {0} は Windows に予約されています。通常はコンピューターを再起動すると解放されます。予約済みのポートを確認するには、次を実行してください: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox マウス位置</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>オフ</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>ショートカットのみ (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>左端</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>右端</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>上端</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>下端</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>左上隅</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>右上隅</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>左下隅</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>右下隅</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>範囲と角のサイズ…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC マウスはオフです</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC マウスは利用できません</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>マウスを PhoneBox へ移動 (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>マウスを PhoneBox へ移動（ショートカット使用中）</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>マウスを Windows に戻す (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>マウスを Windows に戻す（ショートカット使用中）</value>
+    </data>
 </root>

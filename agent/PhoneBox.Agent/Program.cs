@@ -302,7 +302,8 @@ app.Use((ctx, next) =>
 var timings = new RequestTimings();
 app.Use(async (ctx, next) =>
 {
-    if (!ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/api/stream") || ctx.Request.Path == "/api/bridge/stream") { await next(ctx); return; }
+    if (!ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/api/stream")
+        || ctx.Request.Path == "/api/bridge/stream" || ctx.Request.Path == "/api/pc-mouse/stream") { await next(ctx); return; }
     var started = System.Diagnostics.Stopwatch.GetTimestamp();
     try { await next(ctx); }
     finally
@@ -326,13 +327,13 @@ var gate = new RequestGate(Port, SameOrigins, usb, activeLanPort, configStore,
     app.Logger);
 app.UseWebSockets();
 // Native foreground panel input is reachable only through the authenticated USB tunnel.
-app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse) =>
+app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse, IHostApplicationLifetime life) =>
 {
-    if (context.Connection.LocalPort == usb.Port) return mouse.Stream(context);
+    if (context.Connection.LocalPort == usb.Port) return mouse.Stream(context, life.ApplicationStopping);
     context.Response.StatusCode = StatusCodes.Status404NotFound;
     return Task.CompletedTask;
 });
-app.MapGet("/api/pc-mouse/status", (PcMouse mouse) => Results.Json(mouse.Status()));
+app.MapGet("/api/pc-mouse/status", (PcMouse mouse, ConfigStore cfg) => Results.Json(mouse.Status(cfg.Get().PcMouse)));
 app.MapPost("/api/pc-mouse/release", (PcMouse mouse) => { mouse.Release(); return Results.Ok(); });
 app.UseRouting();
 app.Use(gate.InvokeAsync);
@@ -469,7 +470,7 @@ app.MapGet("/api/settings", (HttpRequest req, ConfigStore cfg, HttpResponse res)
     return Results.Text(settings.ToJsonString(ConfigStore.WriteOpts), "application/json; charset=utf-8");
 });
 
-app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
+app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, PcMouse pcMouse, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
 {
     if (req.ContentType?.StartsWith("application/json") != true) return Results.StatusCode(415);
     using var r = new StreamReader(req.Body);
@@ -518,6 +519,7 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
     deck.StopDisabledControls();
     photos.SettingsSaved();
     cameras.SettingsSaved();
+    pcMouse.NotifySettingsChanged();
     deck.ReconcileRadios(waitForGate: true);
     icons.Cleanup(() => cfg.Get().Shortcuts.Select(s => s.Id)); // drop uploads for shortcuts that got deleted
     ShortcutIcons.ClearHasIconCache();

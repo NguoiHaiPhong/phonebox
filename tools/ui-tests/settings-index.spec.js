@@ -13,9 +13,9 @@ test('the index groups every general setting under its area', async ({ page }) =
   await expect(page.locator('#nav .idx-title')).toHaveText([
     'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
   ]);
-  await expect(generalCards(page)).toHaveCount(36);
+  await expect(generalCards(page)).toHaveCount(37);
   // One row per card in the DOM, and each row sits in the area its card declares.
-  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(9);
+  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(10);
   await expect(page.locator('#nav a[data-slug="night"]')).toBeVisible();
 });
 
@@ -59,7 +59,7 @@ test('the filter narrows the index and keeps the open setting open', async ({ pa
   await expect(page.locator('#nav a[data-slug="display"]')).toBeHidden();
   await expect(card(page, 'display')).toBeVisible();
   await page.locator('#idxFilter').fill('');
-  await expect(generalCards(page)).toHaveCount(36);
+  await expect(generalCards(page)).toHaveCount(37);
 });
 
 test('a filter with no match says so and keeps a way back', async ({ page }) => {
@@ -68,7 +68,7 @@ test('a filter with no match says so and keeps a way back', async ({ page }) => 
   await expect(page.locator('#idxEmpty')).toBeVisible();
   await page.locator('#idxClear').click();
   await expect(page.locator('#idxEmpty')).toBeHidden();
-  await expect(generalCards(page)).toHaveCount(36);
+  await expect(generalCards(page)).toHaveCount(37);
 });
 
 test('the old section links still show every card of the section', async ({ page }) => {
@@ -245,7 +245,7 @@ async function openOn(page, os, hash) {
 test('a card this system does not have keeps no row, and its link opens one that is here', async ({ page }) => {
   // loadInfo() hides the cards that only exist on one system: the phone mic and the Corsair reader are Windows only
   await openOn(page, 'linux', '#s/device/display');
-  for (const slug of ['phoneMic', 'deviceBatteries']) {
+  for (const slug of ['phoneMic', 'pcMouse', 'deviceBatteries']) {
     await expect(page.locator(`#general .card[data-slug="${slug}"]`), slug + ' must be hidden here').toBeHidden();
     await expect(page.locator(`#nav a[data-slug="${slug}"]`), slug + ' must not be offered').toBeHidden();
   }

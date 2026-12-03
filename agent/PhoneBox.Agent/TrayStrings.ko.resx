@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox를 시작할 수 없습니다: 포트 {0}이(가) Windows에 예약되어 있습니다. 보통 컴퓨터를 다시 시작하면 해제됩니다. 예약된 포트를 보려면 다음을 실행하세요: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox 마우스 위치</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>끄기</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>단축키만 사용 (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>왼쪽 가장자리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>오른쪽 가장자리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>위쪽 가장자리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>아래쪽 가장자리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>왼쪽 위 모서리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>오른쪽 위 모서리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>왼쪽 아래 모서리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>오른쪽 아래 모서리</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>범위 및 모서리 크기…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC 마우스가 꺼져 있습니다</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC 마우스를 사용할 수 없습니다</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>마우스를 PhoneBox로 이동 (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>마우스를 PhoneBox로 이동 (단축키 사용 중)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>마우스를 Windows로 되돌리기 (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>마우스를 Windows로 되돌리기 (단축키 사용 중)</value>
+    </data>
 </root>

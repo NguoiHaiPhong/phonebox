@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox nelze spustit: port {0} je rezervovaný systémem Windows. Restart počítače ho obvykle uvolní. Seznam rezervovaných portů zobrazíte příkazem: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Pozice myši PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Vypnuto</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Jen klávesová zkratka (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Levý okraj</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Pravý okraj</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Horní okraj</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Dolní okraj</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Levý horní roh</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Pravý horní roh</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Levý dolní roh</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Pravý dolní roh</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Rozsah a velikost rohu…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Myš PC je vypnutá</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Myš PC není dostupná</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Přesunout myš na PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Přesunout myš na PhoneBox (zkratka je obsazená)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Vrátit myš do Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Vrátit myš do Windows (zkratka je obsazená)</value>
+    </data>
 </root>

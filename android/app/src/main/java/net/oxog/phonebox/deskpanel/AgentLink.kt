@@ -364,11 +364,33 @@ class AgentLink(private val context: Context) {
         return usbRefusal
     }
 
-    internal fun usbStream(path: String, readTimeoutMs: Int): InputStream? {
-        val reply = usb("GET", path, readTimeoutMs) ?: return null
-        if (reply.code == 200) return reply.body
-        reply.body.close()
-        return null
+    /** Live USB response whose [close] disconnects the underlying socket immediately rather than draining chunks. */
+    internal class UsbStream(val body: InputStream, private val conn: HttpURLConnection) : java.io.Closeable {
+        override fun close() {
+            runCatching { conn.disconnect() }
+            runCatching { body.close() }
+        }
+    }
+
+    internal fun usbStream(path: String, readTimeoutMs: Int): UsbStream? {
+        val pin = UsbKey.pin(context) ?: return null
+        if (!usbWorthTrying(pin)) return null
+        val c = usbConnection(path, pin)
+        c.connectTimeout = 400
+        return try {
+            val r = send(c, "GET", readTimeoutMs)
+            usbHealth.ok()
+            if (r.code == 200) UsbStream(r.body, c)
+            else {
+                runCatching { c.disconnect() }
+                runCatching { r.body.close() }
+                null
+            }
+        } catch (_: Exception) {
+            runCatching { c.disconnect() }
+            usbHealth.unsure()
+            null
+        }
     }
 
     /**

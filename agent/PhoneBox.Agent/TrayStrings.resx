@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox can't start: port {0} is reserved by Windows. Restarting the computer usually frees it. To list the reserved ports, run: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox mouse position</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Off</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Shortcut only (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Left edge</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Right edge</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Top edge</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Bottom edge</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Top-left corner</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Top-right corner</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Bottom-left corner</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Bottom-right corner</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Range &amp; corner size…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC mouse is off</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC mouse unavailable</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Move mouse to PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Move mouse to PhoneBox (hotkey in use)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Return mouse to Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Return mouse to Windows (hotkey in use)</value>
+    </data>
 </root>

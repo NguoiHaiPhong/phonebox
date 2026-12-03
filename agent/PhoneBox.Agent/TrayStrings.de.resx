@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox kann nicht starten: Port {0} ist von Windows reserviert. Ein Neustart des Computers gibt ihn meist frei. Reservierte Ports auflisten mit: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox-Mausposition</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Aus</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Nur Tastenkombination (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Linker Rand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Rechter Rand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Oberer Rand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Unterer Rand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Obere linke Ecke</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Obere rechte Ecke</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Untere linke Ecke</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Untere rechte Ecke</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Bereich &amp; Eckengröße…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC-Maus ist aus</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC-Maus nicht verfügbar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Maus zu PhoneBox bewegen (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Maus zu PhoneBox bewegen (Kürzel belegt)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Maus zu Windows zurückbringen (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Maus zu Windows zurückbringen (Kürzel belegt)</value>
+    </data>
 </root>

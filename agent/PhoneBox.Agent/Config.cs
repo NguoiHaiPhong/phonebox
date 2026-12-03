@@ -85,6 +85,8 @@ public sealed class AgentConfig
     public MqttConfig Mqtt { get; set; } = new();
     /// <summary>The phone's microphone, played into a virtual audio cable (Windows; off by default).</summary>
     public PhoneMicConfig PhoneMic { get; set; } = new();
+    /// <summary>PC mouse sharing into the foreground Android PhoneBox app over USB (Windows).</summary>
+    public PcMouseConfig PcMouse { get; set; } = new();
 
     /// <summary>The pages a phone shows: its own selection (Settings › Phones), or all of them.</summary>
     public IEnumerable<PageConfig> PagesFor(string? deviceId)
@@ -728,6 +730,31 @@ public sealed class PhoneMicConfig
     public bool StartMuted { get; set; }
 }
 
+/// <summary>
+/// PC mouse sharing into PhoneBox over USB (Windows only; never sent to the phone).
+/// Supports any of the four outer desktop edges (with an optional active percentage segment),
+/// any of the four desktop corners (with a configurable corner trigger size in pixels),
+/// shortcut-only mode (Ctrl+Alt+F9), or off.
+/// </summary>
+public sealed class PcMouseConfig
+{
+    public const int MinRangeSpan = 5;
+    public const int MinCornerSize = 16;
+    public const int MaxCornerSize = 400;
+
+    /// <summary>
+    /// Crossing trigger: "off", "shortcut", "left", "right", "top", "bottom",
+    /// "top-left", "top-right", "bottom-left", or "bottom-right".
+    /// </summary>
+    public string Position { get; set; } = "right";
+    /// <summary>Start of the active edge segment in percent (0–95) for left/right/top/bottom.</summary>
+    public int RangeStart { get; set; } = 0;
+    /// <summary>End of the active edge segment in percent (5–100) for left/right/top/bottom.</summary>
+    public int RangeEnd { get; set; } = 100;
+    /// <summary>Corner trigger size in physical pixels (16–400) for top-left/top-right/bottom-left/bottom-right.</summary>
+    public int CornerSize { get; set; } = 96;
+}
+
 public sealed class ObsConfig
 {
     public bool Enabled { get; set; }
@@ -980,6 +1007,24 @@ public sealed partial class ConfigStore(string path)
         if (File.GetLastWriteTimeUtc(path) <= before) File.SetLastWriteTimeUtc(path, before.AddTicks(1));
     }
 
+    /// <summary>Updates only the PC mouse settings in config.json without disturbing other settings.</summary>
+    internal string? UpdatePcMouse(Action<PcMouseConfig> edit)
+    {
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            var current = Get();
+            var version = Version;
+            var json = JsonSerializer.Serialize(current, WriteOpts);
+            var copy = JsonSerializer.Deserialize<AgentConfig>(json, ReadOpts);
+            if (copy is null) return "Could not read settings";
+            copy.PcMouse ??= new();
+            edit(copy.PcMouse);
+            var err = Save(JsonSerializer.Serialize(copy, WriteOpts), version);
+            if (err != Conflict) return err;
+        }
+        return Conflict;
+    }
+
     /// <summary>
     /// Validates and saves the settings. Returns an error message, or null on success. With
     /// <paramref name="expectedVersion"/> (the <see cref="Version"/> the caller loaded), a save over a newer file is
@@ -1211,6 +1256,7 @@ public sealed partial class ConfigStore(string path)
         mic.MaxBufferMs = Math.Clamp(mic.MaxBufferMs, mic.LatencyMs + 20, 900);
         mic.Gain = double.IsFinite(mic.Gain) ? Math.Clamp(mic.Gain, 0, 8) : 1;
         mic.ServerPath = string.IsNullOrWhiteSpace(mic.ServerPath) ? null : mic.ServerPath.Trim();
+        c.PcMouse = PcMouseZones.NormalizeConfig(c.PcMouse);
         c.Discord ??= new();
         c.Discord.ClientId = string.IsNullOrWhiteSpace(c.Discord.ClientId) ? null : c.Discord.ClientId.Trim();
         c.Discord.ClientSecret = string.IsNullOrWhiteSpace(c.Discord.ClientSecret) ? null : c.Discord.ClientSecret.Trim();

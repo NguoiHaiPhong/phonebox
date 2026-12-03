@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox เริ่มทำงานไม่ได้: พอร์ต {0} ถูก Windows จองไว้ โดยปกติการรีสตาร์ทคอมพิวเตอร์จะทำให้พอร์ตว่าง หากต้องการดูพอร์ตที่ถูกจองไว้ ให้เรียกใช้: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>ตำแหน่งเมาส์ PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>ปิด</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>ปุ่มลัดเท่านั้น (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>ขอบซ้าย</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>ขอบขวา</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>ขอบบน</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>ขอบล่าง</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>มุมซ้ายบน</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>มุมขวาบน</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>มุมซ้ายล่าง</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>มุมขวาล่าง</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>ช่วงขอบและขนาดมุม…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>เมาส์พีซีปิดอยู่</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>เมาส์พีซีไม่พร้อมใช้งาน</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>ย้ายเมาส์ไปที่ PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>ย้ายเมาส์ไปที่ PhoneBox (ปุ่มลัดถูกใช้งานอยู่)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>คืนเมาส์กลับไปยัง Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>คืนเมาส์กลับไปยัง Windows (ปุ่มลัดถูกใช้งานอยู่)</value>
+    </data>
 </root>

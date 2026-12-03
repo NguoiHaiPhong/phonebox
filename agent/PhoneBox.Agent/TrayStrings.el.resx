@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>Το PhoneBox δεν μπορεί να ξεκινήσει: η θύρα {0} είναι δεσμευμένη από τα Windows. Η επανεκκίνηση του υπολογιστή συνήθως την ελευθερώνει. Για να δεις τις δεσμευμένες θύρες, εκτέλεσε: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Θέση ποντικιού PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Ανενεργό</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Μόνο συντόμευση (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Αριστερό άκρο</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Δεξιό άκρο</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Επάνω άκρο</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Κάτω άκρο</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Επάνω αριστερή γωνία</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Επάνω δεξιά γωνία</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Κάτω αριστερή γωνία</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Κάτω δεξιά γωνία</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Εύρος και μέγεθος γωνίας…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Το ποντίκι υπολογιστή είναι ανενεργό</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Το ποντίκι υπολογιστή δεν είναι διαθέσιμο</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Μετακίνηση ποντικιού στο PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Μετακίνηση ποντικιού στο PhoneBox (η συντόμευση χρησιμοποιείται)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Επιστροφή ποντικιού στα Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Επιστροφή ποντικιού στα Windows (η συντόμευση χρησιμοποιείται)</value>
+    </data>
 </root>

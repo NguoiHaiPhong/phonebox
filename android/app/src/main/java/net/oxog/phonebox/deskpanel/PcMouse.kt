@@ -11,17 +11,20 @@ import android.view.MotionEvent
 import android.view.View
 import android.webkit.WebView
 import org.json.JSONObject
-import java.io.InputStream
+import java.io.Closeable
 
 /** Draws inside PhoneBox and dispatches input only into its own WebView, including HTML frames. */
 class PcMouse(private val activity: Activity, private val web: WebView, private val link: AgentLink) : View(activity) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val pointer = Path()
+    private val gate = Any()
     private var xPos = 0f
     private var yPos = 0f
     private var downAt = 0L
     private var captured = false
     @Volatile private var stopped = false
-    @Volatile private var input: InputStream? = null
+    @Volatile private var generation = 0
+    @Volatile private var current: Closeable? = null
     @Volatile private var lastMessage = 0L
     @Volatile private var viewport = 0 to 0
     private var worker: Thread? = null
@@ -37,57 +40,95 @@ class PcMouse(private val activity: Activity, private val web: WebView, private 
         super.onSizeChanged(w, h, oldw, oldh)
         viewport = w to h
         release()
-        if (worker != null) closeStream()
+        val hasWorker = synchronized(gate) { worker != null }
+        if (hasWorker) closeActiveAsync()
         else if (!stopped && w > 0 && h > 0) start()
     }
 
     private fun start() {
-        if (worker != null) return
+        val thread: Thread
+        synchronized(gate) {
+            if (stopped || worker != null) return
+            val gen = ++generation
+            thread = Thread({ loop(gen) }, "pc-mouse").apply { isDaemon = true }
+            worker = thread
+        }
         post(watchdog)
-        worker = Thread({
-            while (!stopped) {
-                try {
-                    val size = viewport
-                    val stream = if (size.first > 0 && size.second > 0)
-                        link.usbStream("/api/pc-mouse/stream?width=" + size.first + "&height=" + size.second, 4000)
-                    else null
-                    if (stream != null) {
-                        input = stream
-                        stream.bufferedReader(Charsets.UTF_8).use { reader ->
-                            while (!stopped && size == viewport) {
-                                val line = reader.readLine() ?: break
-                                if (line.length > 256) break
-                                val event = JSONObject(line)
-                                lastMessage = SystemClock.elapsedRealtime()
-                                if (event.optString("type") != "ping")
-                                    post { if (!stopped && size == viewport) apply(event) }
-                            }
+        thread.start()
+    }
+
+    private fun loop(gen: Int) {
+        val alive = { !stopped && gen == generation }
+        while (alive()) {
+            var stream: AgentLink.UsbStream? = null
+            try {
+                val size = viewport
+                val path = streamPath(size.first, size.second)
+                val opened = if (path != null) link.usbStream(path, 4000) else null
+                if (opened != null) {
+                    val attached = synchronized(gate) {
+                        if (!alive() || size != viewport) false
+                        else {
+                            stream = opened
+                            current = opened
+                            true
                         }
                     }
-                } catch (_: Exception) {
-                    // The stream reconnects after USB removal or an agent restart.
-                } finally {
-                    runCatching { input?.close() }
-                    input = null
-                    post { release() }
+                    if (!attached) {
+                        runCatching { opened.close() }
+                        continue
+                    }
+                    opened.body.bufferedReader(Charsets.UTF_8).use { reader ->
+                        while (alive() && size == viewport) {
+                            val line = reader.readLine() ?: break
+                            if (line.length > MAX_LINE_LENGTH) break
+                            val event = JSONObject(line)
+                            lastMessage = SystemClock.elapsedRealtime()
+                            if (event.optString("type") != "ping")
+                                post { if (alive() && size == viewport) apply(event) }
+                        }
+                    }
                 }
-                if (!stopped) try { Thread.sleep(1500) } catch (_: InterruptedException) { }
+            } catch (_: Exception) {
+                // The stream reconnects after USB removal or an agent restart.
+            } finally {
+                synchronized(gate) { if (current === stream) current = null }
+                runCatching { stream?.close() }
+                if (alive()) post { if (alive()) release() }
             }
-        }, "pc-mouse").apply { isDaemon = true; start() }
+            if (alive()) try { Thread.sleep(1500) } catch (_: InterruptedException) { }
+        }
     }
 
     fun stop() {
-        stopped = true
+        val closing: Closeable?
+        val thread: Thread?
+        synchronized(gate) {
+            stopped = true
+            ++generation
+            closing = current
+            current = null
+            thread = worker
+            worker = null
+        }
         removeCallbacks(watchdog)
-        closeStream()
-        worker?.interrupt()
+        if (closing != null) closeAsync(closing)
+        thread?.interrupt()
         // A new activity owns a new PcMouse. onPause stops only foreground input.
         release()
     }
 
-    private fun closeStream() {
-        val closing = input ?: return
-        // HttpURLConnection can drain a response while closing. Never wait for USB I/O on the UI thread.
+    private fun closeActiveAsync() {
+        val closing = synchronized(gate) {
+            val active = current
+            current = null
+            active
+        } ?: return
+        closeAsync(closing)
+    }
+
+    private fun closeAsync(closing: Closeable) {
+        // Disconnecting an HttpURLConnection can touch socket state. Never wait for USB I/O on the UI thread.
         Thread({ runCatching { closing.close() } }, "pc-mouse-close").apply { isDaemon = true; start() }
     }
 
@@ -116,8 +157,8 @@ class PcMouse(private val activity: Activity, private val web: WebView, private 
             }
             "release" -> release()
             "move" -> if (captured) {
-                position(xPos + event.optDouble("dx", 0.0).toFloat().coerceIn(-500f, 500f),
-                    yPos + event.optDouble("dy", 0.0).toFloat().coerceIn(-500f, 500f))
+                position(xPos + clampMoveDelta(event.optDouble("dx", 0.0)),
+                    yPos + clampMoveDelta(event.optDouble("dy", 0.0)))
             }
             "position" -> if (captured) {
                 position(event.optDouble("x", xPos.toDouble()).toFloat(),
@@ -134,16 +175,21 @@ class PcMouse(private val activity: Activity, private val web: WebView, private 
                 mouse(MotionEvent.ACTION_HOVER_ENTER)
             }
             "scroll" -> if (captured && downAt == 0L) {
-                mouse(MotionEvent.ACTION_SCROLL, event.optDouble("dy", 0.0).toFloat().coerceIn(-480f, 480f) / 120f)
+                mouse(MotionEvent.ACTION_SCROLL, scrollAxisDelta(event.optDouble("dy", 0.0)))
             }
-            "back" -> if (captured) activity.onBackPressed()
+            "back" -> if (captured) triggerBack()
         }
         invalidate()
     }
 
+    @Suppress("DEPRECATION")
+    private fun triggerBack() {
+        activity.onBackPressed()
+    }
+
     private fun position(x: Float, y: Float, hover: Int = MotionEvent.ACTION_HOVER_MOVE) {
-        xPos = x.coerceIn(0f, (width - 1).coerceAtLeast(0).toFloat())
-        yPos = y.coerceIn(0f, (height - 1).coerceAtLeast(0).toFloat())
+        xPos = clampCoordinate(x, width)
+        yPos = clampCoordinate(y, height)
         if (downAt != 0L) touch(MotionEvent.ACTION_MOVE) else mouse(hover)
     }
 
@@ -167,19 +213,29 @@ class PcMouse(private val activity: Activity, private val web: WebView, private 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (!captured) return
-        val pointer = Path().apply {
-            moveTo(xPos, yPos)
-            lineTo(xPos + 3, yPos + 23)
-            lineTo(xPos + 9, yPos + 17)
-            lineTo(xPos + 19, yPos + 17)
-            close()
-        }
+        val s = cursorScale(resources.displayMetrics.density)
+        pointer.reset()
+        pointer.moveTo(xPos, yPos)
+        pointer.lineTo(xPos + 3f * s, yPos + 23f * s)
+        pointer.lineTo(xPos + 9f * s, yPos + 17f * s)
+        pointer.lineTo(xPos + 19f * s, yPos + 17f * s)
+        pointer.close()
         paint.style = Paint.Style.FILL
         paint.color = Color.WHITE
         canvas.drawPath(pointer, paint)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 2f
+        paint.strokeWidth = 2f * s
         paint.color = Color.BLACK
         canvas.drawPath(pointer, paint)
+    }
+
+    companion object {
+        internal const val MAX_LINE_LENGTH = 256
+        internal fun cursorScale(density: Float): Float = density.coerceIn(1f, 4f)
+        internal fun clampCoordinate(value: Float, size: Int): Float = value.coerceIn(0f, (size - 1).coerceAtLeast(0).toFloat())
+        internal fun clampMoveDelta(delta: Double): Float = delta.toFloat().coerceIn(-500f, 500f)
+        internal fun scrollAxisDelta(dy: Double): Float = dy.toFloat().coerceIn(-480f, 480f) / 120f
+        internal fun streamPath(width: Int, height: Int): String? =
+            if (width > 0 && height > 0) "/api/pc-mouse/stream?width=$width&height=$height" else null
     }
 }

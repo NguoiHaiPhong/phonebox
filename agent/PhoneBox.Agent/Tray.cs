@@ -78,7 +78,7 @@ public sealed class Tray : IHostedService
         _ = host.Handle;
         _invoker = host;
         _ctx = new ApplicationContext();
-        using var pcMouse = new PcMouseWindows(_pcMouse);
+        using var pcMouse = new PcMouseWindows(_pcMouse, _config);
 
         using var iconStream = AppPaths.Resource("phonebox.ico");
         var status = new ToolStripMenuItem { Enabled = false };
@@ -98,37 +98,78 @@ public sealed class Tray : IHostedService
         var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(autostart);
-        var mouseEdge = new ToolStripMenuItem("PhoneBox mouse position") { Enabled = pcMouse.Available };
-        foreach (var (edge, label) in new[] {
-            (PcMouseEdge.Left, "Left of Windows"),
-            (PcMouseEdge.Right, "Right of Windows"),
-            (PcMouseEdge.ShortcutOnly, "Shortcut only"),
-        })
+        var mouseEdge = new ToolStripMenuItem();
+        var mouseModes = new (PcMouseEdge Edge, string Key, ToolStripMenuItem Item)[]
         {
-            var item = new ToolStripMenuItem(label) { Checked = pcMouse.Edge == edge };
+            (PcMouseEdge.Off, "pcMouseOff", new ToolStripMenuItem()),
+            (PcMouseEdge.ShortcutOnly, "pcMouseShortcutOnly", new ToolStripMenuItem()),
+            (PcMouseEdge.Left, "pcMouseLeft", new ToolStripMenuItem()),
+            (PcMouseEdge.Right, "pcMouseRight", new ToolStripMenuItem()),
+            (PcMouseEdge.Top, "pcMouseTop", new ToolStripMenuItem()),
+            (PcMouseEdge.Bottom, "pcMouseBottom", new ToolStripMenuItem()),
+            (PcMouseEdge.TopLeft, "pcMouseTopLeft", new ToolStripMenuItem()),
+            (PcMouseEdge.TopRight, "pcMouseTopRight", new ToolStripMenuItem()),
+            (PcMouseEdge.BottomLeft, "pcMouseBottomLeft", new ToolStripMenuItem()),
+            (PcMouseEdge.BottomRight, "pcMouseBottomRight", new ToolStripMenuItem()),
+        };
+        for (var i = 0; i < mouseModes.Length; i++)
+        {
+            if (i is 2 or 6) mouseEdge.DropDownItems.Add(new ToolStripSeparator());
+            var (edge, _, item) = mouseModes[i];
             item.Click += (_, _) =>
             {
                 pcMouse.SetEdge(edge);
-                foreach (ToolStripMenuItem other in mouseEdge.DropDownItems) other.Checked = other == item;
+                foreach (var mode in mouseModes) mode.Item.Checked = mode.Edge == pcMouse.Edge;
             };
             mouseEdge.DropDownItems.Add(item);
         }
+        mouseEdge.DropDownItems.Add(new ToolStripSeparator());
+        var mouseSettings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(SettingsUrl + "#s/device/pcMouse"));
+        mouseEdge.DropDownItems.Add(mouseSettings);
         menu.Items.Add(mouseEdge);
-        var returnMouse = menu.Items.Add(pcMouse.Available
-            ? "Return mouse to Windows (Ctrl+Alt+F9)"
-            : "PC mouse unavailable (Ctrl+Alt+F9 is in use)", null, (_, _) => _pcMouse.Release());
-        returnMouse.Enabled = pcMouse.Available;
+        var mouseAction = new ToolStripMenuItem("", null, (_, _) => pcMouse.ToggleCapture());
+        menu.Items.Add(mouseAction);
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
         menu.Opening += (_, _) =>
         {
+            pcMouse.ReloadSettings();
             var culture = UiCulture();
-            menu.RightToLeft = culture.TextInfo.IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
+            var rtl = culture.TextInfo.IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
+            menu.RightToLeft = rtl;
+            mouseEdge.DropDown.RightToLeft = rtl;
             settings.Text = Text("settings", culture);
             openPanel.Text = Text("openPanel", culture);
             editConfig.Text = Text("editConfig", culture);
             openLog.Text = Text("openLog", culture);
             autostart.Text = Text("autostart", culture);
+            mouseEdge.Text = Text("pcMousePosition", culture);
+            foreach (var (edge, key, item) in mouseModes)
+            {
+                item.Text = Text(key, culture);
+                item.Checked = pcMouse.Edge == edge;
+            }
+            mouseSettings.Text = Text("pcMouseSettings", culture);
+            if (pcMouse.Edge == PcMouseEdge.Off)
+            {
+                mouseAction.Text = Text("pcMouseActionOff", culture);
+                mouseAction.Enabled = false;
+            }
+            else if (!pcMouse.Available)
+            {
+                mouseAction.Text = Text("pcMouseActionUnavailable", culture);
+                mouseAction.Enabled = false;
+            }
+            else if (_pcMouse.Active)
+            {
+                mouseAction.Text = Text(pcMouse.HotkeyAvailable ? "pcMouseActionReturn" : "pcMouseActionReturnNoHotkey", culture);
+                mouseAction.Enabled = true;
+            }
+            else
+            {
+                mouseAction.Text = Text(pcMouse.HotkeyAvailable ? "pcMouseActionMove" : "pcMouseActionMoveNoHotkey", culture);
+                mouseAction.Enabled = _pcMouse.Connected;
+            }
             quit.Text = Text("quit", culture);
             status.Text = _adb.Connected
                 ? string.Format(culture, Text("connected", culture), _adb.Devices)

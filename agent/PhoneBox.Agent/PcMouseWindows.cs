@@ -1,37 +1,40 @@
 #if WINDOWS
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
 namespace PhoneBox.Agent;
 
-/// <summary>Owns Windows input on the tray thread, including transfers at the desktop edge.</summary>
+/// <summary>Owns Windows input on the tray thread, including transfers at desktop edges and corners.</summary>
 internal sealed class PcMouseWindows : NativeWindow, IDisposable
 {
     private readonly PcMouse _mouse;
+    private readonly ConfigStore _config;
     private readonly HookProc _callback;
-    private readonly IntPtr _hook;
     private readonly System.Windows.Forms.Timer _anchorTimeout = new() { Interval = 300 };
     private static readonly UIntPtr AnchorMarker = new(0x50424F58u);
     private static readonly UIntPtr ReturnMarker = new(0x50424F59u);
+    private IntPtr _hook;
     private Point _anchor;
     private Point _returnPoint;
     private Point _entryPoint;
-    private Point? _desktopPosition;
-    private Rectangle _transferScreen;
-    private PcMouseEdge _captureEdge;
+    private PcMousePoint? _desktopPosition;
+    private PcMouseBounds _transferScreen;
+    private PcMouseSettings _captureSettings;
     private bool _leftDown;
     private bool _anchorReady;
     private bool _captured;
     private bool _hotkey;
     private bool _disposed;
-    public bool Available { get; }
-    public PcMouseEdge Edge { get; private set; } = PcMouseEdge.Right;
+    private bool _edgeQueued;
+    public bool Available => _hook != IntPtr.Zero;
+    public bool HotkeyAvailable => _hotkey;
+    public PcMouseSettings Settings { get; private set; } = PcMouseSettings.Default;
+    public PcMouseEdge Edge => Settings.Edge;
     private const int Hotkey = 0x5042;
     private const int MouseReleased = 0x8001;
     private const int EdgeCapture = 0x8002;
+    private const int SettingsUpdated = 0x8003;
     private const int Move = 0x200;
-    private bool _edgeQueued;
     private delegate IntPtr HookProc(int code, IntPtr message, IntPtr data);
     [StructLayout(LayoutKind.Sequential)]
     private struct Point { public int X, Y; }
@@ -42,91 +45,137 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
     [StructLayout(LayoutKind.Sequential)]
     private struct MonitorInfo { public uint Size; public Rect Bounds, WorkArea; public uint Flags; }
 
-    public PcMouseWindows(PcMouse mouse)
+    public PcMouseWindows(PcMouse mouse, ConfigStore config)
     {
         _mouse = mouse;
+        _config = config;
         SetThreadDpiAwarenessContext(new IntPtr(-4)); // Per-monitor aware v2: the hook already reports physical pixels.
         CreateHandle(new CreateParams());
-        _anchorTimeout.Tick += (_, _) => { _anchorTimeout.Stop(); if (!_anchorReady) _mouse.Release(); };
-        try
-        {
-            Edge = Registry.GetValue(@"HKEY_CURRENT_USER\Software\PhoneBox", "PcMouseEdge", null) switch
-            {
-                nameof(PcMouseEdge.Left) => PcMouseEdge.Left,
-                nameof(PcMouseEdge.ShortcutOnly) => PcMouseEdge.ShortcutOnly,
-                _ => PcMouseEdge.Right,
-            };
-        }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException) { }
-        _hotkey = RegisterHotKey(Handle, Hotkey, 0x4003, 0x78);
         _callback = Hook;
-        _hook = SetWindowsHookEx(14, _callback, GetModuleHandle(null), 0);
-        if (!_hotkey || _hook == IntPtr.Zero)
-        {
-            Dispose();
-            return;
-        }
+        _anchorTimeout.Tick += (_, _) => { _anchorTimeout.Stop(); if (!_anchorReady) _mouse.Release(); };
         _mouse.Released += OnReleased;
-        Available = true;
+        _mouse.SettingsChanged += OnSettingsChanged;
+        ApplySettings(PcMouseSettings.FromConfig(_config.Get().PcMouse));
     }
+
+    public void ReloadSettings() => ApplySettings(PcMouseSettings.FromConfig(_config.Get().PcMouse));
 
     public void SetEdge(PcMouseEdge edge)
     {
-        Edge = edge;
-        try { Registry.SetValue(@"HKEY_CURRENT_USER\Software\PhoneBox", "PcMouseEdge", edge.ToString()); }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException) { }
+        var current = Settings;
+        var next = current with { Edge = edge };
+        ApplySettings(next);
+        _config.UpdatePcMouse(pm => pm.Position = PcMouseZones.ToConfigString(edge));
+    }
+
+    public void ToggleCapture()
+    {
+        if (_captured)
+        {
+            _mouse.Release();
+            FinishCapture();
+            return;
+        }
+        if (Settings.Edge == PcMouseEdge.Off || !Available || !MouseButtonsUp()) return;
+        if (_desktopPosition is { } tracked)
+            BeginCapture(Settings with { Edge = PcMouseEdge.ShortcutOnly }, new Point { X = tracked.X, Y = tracked.Y });
+        else if (GetPhysicalCursorPos(out var point))
+            BeginCapture(Settings with { Edge = PcMouseEdge.ShortcutOnly }, point);
+    }
+
+    private void ApplySettings(PcMouseSettings next)
+    {
+        if (_disposed) return;
+        Settings = next;
+        if (next.Edge == PcMouseEdge.Off)
+        {
+            _edgeQueued = false;
+            _mouse.Release();
+            FinishCapture();
+            ReleaseInputHooks();
+        }
+        else
+        {
+            EnsureInputHooks();
+        }
+        _mouse.SetHostState(Available, HotkeyAvailable);
+    }
+
+    private void EnsureInputHooks()
+    {
+        if (!_hotkey) _hotkey = RegisterHotKey(Handle, Hotkey, 0x4003, 0x78);
+        if (_hook == IntPtr.Zero) _hook = SetWindowsHookEx(14, _callback, GetModuleHandle(null), 0);
+    }
+
+    private void ReleaseInputHooks()
+    {
+        if (_hook != IntPtr.Zero) { UnhookWindowsHookEx(_hook); _hook = IntPtr.Zero; }
+        if (_hotkey) { UnregisterHotKey(Handle, Hotkey); _hotkey = false; }
     }
 
     protected override void WndProc(ref Message message)
     {
         if (message.Msg == 0x312 && message.WParam.ToInt32() == Hotkey)
         {
-            if (_captured) { _mouse.Release(); FinishCapture(); }
-            else if (MouseButtonsUp())
-            {
-                if (_desktopPosition is { } point || GetPhysicalCursorPos(out point))
-                    BeginCapture(PcMouseEdge.ShortcutOnly, point);
-            }
+            ToggleCapture();
         }
         else if (message.Msg == EdgeCapture)
         {
             _edgeQueued = false;
-            if (!_captured && Edge != PcMouseEdge.ShortcutOnly && MouseButtonsUp() && AtEdge(_entryPoint))
-                BeginCapture(Edge, _entryPoint);
+            if (!_captured && Settings.IsAutoTransfer && MouseButtonsUp() && AtTrigger(_entryPoint))
+                BeginCapture(Settings, _entryPoint);
         }
         else if (message.Msg == MouseReleased && !_mouse.Active) FinishCapture();
+        else if (message.Msg == SettingsUpdated) ReloadSettings();
         base.WndProc(ref message);
     }
 
     private void OnReleased() => PostMessage(Handle, MouseReleased, IntPtr.Zero, IntPtr.Zero);
+    private void OnSettingsChanged() => PostMessage(Handle, SettingsUpdated, IntPtr.Zero, IntPtr.Zero);
 
-    private static Rectangle ScreenAt(Point point)
+    private static PcMouseBounds ScreenAt(Point point)
     {
         var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
         return GetMonitorInfo(MonitorFromPoint(point, 2), ref info)
-            ? Rectangle.FromLTRB(info.Bounds.Left, info.Bounds.Top, info.Bounds.Right, info.Bounds.Bottom)
-            : Rectangle.Empty;
+            ? new PcMouseBounds(info.Bounds.Left, info.Bounds.Top, info.Bounds.Right, info.Bounds.Bottom)
+            : default;
     }
 
-    private bool AtEdge(Point point)
+    private static PcMouseBounds VirtualDesktop()
     {
-        // Do not take the cursor while it is crossing onto another Windows display.
         var left = GetSystemMetrics(76); // SM_XVIRTUALSCREEN
-        var right = left + GetSystemMetrics(78); // SM_CXVIRTUALSCREEN
-        return Edge == PcMouseEdge.Right
-            ? point.X >= right - 1 && ScreenAt(point).Right == right
-            : point.X <= left && ScreenAt(point).Left == left;
+        var top = GetSystemMetrics(77); // SM_YVIRTUALSCREEN
+        var width = GetSystemMetrics(78); // SM_CXVIRTUALSCREEN
+        var height = GetSystemMetrics(79); // SM_CYVIRTUALSCREEN
+        return new PcMouseBounds(left, top, left + width, top + height);
     }
 
-    private void BeginCapture(PcMouseEdge edge, Point point)
+    private bool AtTrigger(Point point)
+    {
+        var settings = Settings;
+        if (!settings.IsAutoTransfer) return false;
+        var screen = ScreenAt(point);
+        if (screen.IsEmpty) return false;
+        var desktop = VirtualDesktop();
+        var px = Math.Clamp(point.X, screen.Left, screen.Right - 1);
+        var py = Math.Clamp(point.Y, screen.Top, screen.Bottom - 1);
+        var outerLeft = MonitorFromPoint(new Point { X = screen.Left - 1, Y = py }, 0) == IntPtr.Zero;
+        var outerRight = MonitorFromPoint(new Point { X = screen.Right, Y = py }, 0) == IntPtr.Zero;
+        var outerTop = MonitorFromPoint(new Point { X = px, Y = screen.Top - 1 }, 0) == IntPtr.Zero;
+        var outerBottom = MonitorFromPoint(new Point { X = px, Y = screen.Bottom }, 0) == IntPtr.Zero;
+        return PcMouseZones.AtTrigger(settings, desktop, screen, new PcMousePoint(point.X, point.Y),
+            outerLeft, outerRight, outerTop, outerBottom);
+    }
+
+    private void BeginCapture(PcMouseSettings settings, Point point)
     {
         var screen = ScreenAt(point);
         if (screen.IsEmpty) return;
-        var vertical = edge == PcMouseEdge.ShortcutOnly ? .5 : (double)(point.Y - screen.Top) / Math.Max(1, screen.Height - 1);
-        if (!_mouse.Capture(edge, vertical)) return;
+        var ratio = PcMouseZones.EntryRatio(settings, screen, new PcMousePoint(point.X, point.Y));
+        if (!_mouse.Capture(settings.Edge, ratio)) return;
         _returnPoint = point;
         _transferScreen = screen;
-        _captureEdge = edge;
+        _captureSettings = settings;
         _leftDown = false;
         _anchorReady = false;
         _captured = true;
@@ -157,16 +206,11 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
         if (!_captured) return;
         _captured = false;
         _anchorTimeout.Stop();
-        var screen = _transferScreen;
-        var y = screen.Top + (int)Math.Round((screen.Height - 1) * _mouse.VerticalPosition);
-        var target = _captureEdge switch
-        {
-            PcMouseEdge.Left => new Point { X = screen.Left + 12, Y = y },
-            PcMouseEdge.Right => new Point { X = screen.Right - 13, Y = y },
-            _ => _returnPoint,
-        };
+        var target = PcMouseZones.ReturnPoint(_captureSettings, _transferScreen,
+            _mouse.HorizontalPosition, _mouse.VerticalPosition, new PcMousePoint(_returnPoint.X, _returnPoint.Y));
         _desktopPosition = target;
-        if (!WarpMouse(target, ReturnMarker)) SetPhysicalCursorPos(target.X, target.Y);
+        var winPoint = new Point { X = target.X, Y = target.Y };
+        if (!WarpMouse(winPoint, ReturnMarker)) SetPhysicalCursorPos(winPoint.X, winPoint.Y);
     }
 
     private IntPtr Hook(int code, IntPtr message, IntPtr address)
@@ -193,13 +237,13 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
         {
             if (kind == Move)
             {
-                var position = movement.Position;
-                var horizontalMotion = position.X != _desktopPosition?.X;
-                _desktopPosition = position;
-                if (Edge != PcMouseEdge.ShortcutOnly && horizontalMotion && !_edgeQueued
-                    && AtEdge(position) && _mouse.EdgeReady && MouseButtonsUp())
+                var current = new PcMousePoint(movement.Position.X, movement.Position.Y);
+                var movedToward = PcMouseZones.MovedTowardTrigger(Settings.Edge, _desktopPosition, current);
+                _desktopPosition = current;
+                if (Settings.IsAutoTransfer && movedToward && !_edgeQueued
+                    && AtTrigger(movement.Position) && _mouse.EdgeReady && MouseButtonsUp())
                 {
-                    _entryPoint = position;
+                    _entryPoint = movement.Position;
                     _edgeQueued = PostMessage(Handle, EdgeCapture, IntPtr.Zero, IntPtr.Zero);
                 }
             }
@@ -241,11 +285,12 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
         if (_disposed) return;
         _disposed = true;
         _mouse.Released -= OnReleased;
+        _mouse.SettingsChanged -= OnSettingsChanged;
         _mouse.Release();
         FinishCapture();
         _anchorTimeout.Dispose();
-        if (_hook != IntPtr.Zero) UnhookWindowsHookEx(_hook);
-        if (_hotkey) { UnregisterHotKey(Handle, Hotkey); _hotkey = false; }
+        ReleaseInputHooks();
+        _mouse.SetHostState(false, false);
         DestroyHandle();
     }
 

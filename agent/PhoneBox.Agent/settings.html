@@ -839,6 +839,37 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <p class="hint" style="margin:6px 0 0" data-i18n="s.phoneMic.muteNote">Mute only silences the mic on this computer; while the phone mic is on, the phone keeps recording. Turn it off to stop recording.</p>
       </div>
 
+      <div class="card" data-area="device" id="pcMouseCard">
+        <h3 data-i18n="s.pcMouse.title">PC mouse</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.pcMouse.hint">Move your Windows pointer into the foreground PhoneBox panel over USB by crossing an edge segment, hitting a corner, or pressing Ctrl+Alt+F9.</p>
+        <div class="field" style="max-width:340px">
+          <label data-i18n="s.pcMouse.position">Trigger position</label>
+          <select data-bind="pcMouse.position" id="pcMousePos">
+            <option value="off" data-i18n="s.pcMouse.pos.off">Off</option>
+            <option value="shortcut" data-i18n="s.pcMouse.pos.shortcut">Shortcut only (Ctrl+Alt+F9)</option>
+            <option value="left" data-i18n="s.pcMouse.pos.left">Left edge</option>
+            <option value="right" data-i18n="s.pcMouse.pos.right">Right edge</option>
+            <option value="top" data-i18n="s.pcMouse.pos.top">Top edge</option>
+            <option value="bottom" data-i18n="s.pcMouse.pos.bottom">Bottom edge</option>
+            <option value="top-left" data-i18n="s.pcMouse.pos.topLeft">Top-left corner</option>
+            <option value="top-right" data-i18n="s.pcMouse.pos.topRight">Top-right corner</option>
+            <option value="bottom-left" data-i18n="s.pcMouse.pos.bottomLeft">Bottom-left corner</option>
+            <option value="bottom-right" data-i18n="s.pcMouse.pos.bottomRight">Bottom-right corner</option>
+          </select>
+        </div>
+        <div id="pcMouseRangeRow" class="grid2" style="margin-top:8px">
+          <div class="field"><label data-i18n="s.pcMouse.rangeStart">Active range start (%)</label><input type="number" min="0" max="95" step="1" data-bind="pcMouse.rangeStart" data-type="int"></div>
+          <div class="field"><label data-i18n="s.pcMouse.rangeEnd">Active range end (%)</label><input type="number" min="5" max="100" step="1" data-bind="pcMouse.rangeEnd" data-type="int"></div>
+        </div>
+        <p class="hint" id="pcMouseRangeHint" style="margin:0 0 10px" data-i18n="s.pcMouse.rangeHint">Only crosses inside this portion of the edge (0% to 100% is the full edge; e.g. 60% to 100% is the lower or right part).</p>
+        <div id="pcMouseCornerRow" class="field" style="max-width:220px;margin-top:8px" hidden>
+          <label data-i18n="s.pcMouse.cornerSize">Corner size (px)</label>
+          <input type="number" min="16" max="400" step="8" data-bind="pcMouse.cornerSize" data-type="int">
+        </div>
+        <p class="hint" id="pcMouseCornerHint" style="margin:0 0 10px" hidden data-i18n="s.pcMouse.cornerHint">Distance from the chosen corner along both outer edges (16–400 px).</p>
+        <div class="row" style="margin-top:6px"><button class="btn sm" id="pcMouseRelease" data-i18n="s.pcMouse.release">Return mouse to Windows</button><span class="hint" id="pcMouseState"></span></div>
+      </div>
+
       <div class="card" data-status="night.enabled" data-area="device">
         <h3 data-i18n="s.night.title">Night mode</h3>
         <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span data-i18n="s.night.enable">Dim the screen at night and show only the clock</span></div>
@@ -1203,6 +1234,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 <script src="../panel/locale-zh-Hant.js"></script>
 <script src="../panel/locale-zz-night.js"></script>
 <script src="../panel/locale-zz-prayer.js"></script>
+<script src="../panel/locale-zz-pc-mouse.js"></script>
 <script src="../panel/i18n.js"></script>
 <script src="../panel/appearance.js"></script>
 <script>
@@ -3327,6 +3359,39 @@ $('phoneMicMute').onclick = async () => {
 };
 setInterval(renderPhoneMicState, 2000);
 
+function renderPcMouseFields() {
+  const pos = cfg?.pcMouse?.position || 'right';
+  const isEdge = pos === 'left' || pos === 'right' || pos === 'top' || pos === 'bottom';
+  const isCorner = pos === 'top-left' || pos === 'top-right' || pos === 'bottom-left' || pos === 'bottom-right';
+  if ($('pcMouseRangeRow')) $('pcMouseRangeRow').hidden = !isEdge;
+  if ($('pcMouseRangeHint')) $('pcMouseRangeHint').hidden = !isEdge;
+  if ($('pcMouseCornerRow')) $('pcMouseCornerRow').hidden = !isCorner;
+  if ($('pcMouseCornerHint')) $('pcMouseCornerHint').hidden = !isCorner;
+}
+async function renderPcMouseState() {
+  if (document.hidden || !$('pcMouseState') || osName !== 'windows') return;
+  try {
+    const s = await (await fetch('/api/pc-mouse/status', { cache: 'no-store' })).json();
+    const pos = s.config?.position || 'right';
+    const parts = [];
+    if (pos === 'off') parts.push(t('s.pcMouse.stateOff'));
+    else if (!s.available) parts.push(t('s.pcMouse.stateUnavailable'));
+    else if (s.active) parts.push(t('s.pcMouse.stateActive'));
+    else if (s.connected) parts.push(t('s.pcMouse.stateReady'));
+    else parts.push(t('s.pcMouse.stateWaiting'));
+    if (pos !== 'off' && s.available && s.hotkeyAvailable === false) parts.push(t('s.pcMouse.hotkeyInUse'));
+    $('pcMouseState').textContent = parts.join(' · ');
+    $('pcMouseRelease').disabled = !s.active;
+  } catch (_) { $('pcMouseState').textContent = ''; }
+}
+if ($('pcMouseRelease')) {
+  $('pcMouseRelease').onclick = async () => {
+    try { await fetch('/api/pc-mouse/release', { method: 'POST' }); } catch (_) {}
+    renderPcMouseState();
+  };
+}
+setInterval(renderPcMouseState, 2000);
+
 $('obsTest').onclick = async () => {
   $('obsState').textContent = 'connecting…';
   try {
@@ -3661,7 +3726,7 @@ const RULE_PRESETS = [
 let activeRules = [];
 
 function renderRules() {
-  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
+  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false }; cfg.pcMouse = { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96, ...cfg.pcMouse }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
   $('rulePresets').replaceChildren(...RULE_PRESETS.map(([label, make]) => h('button', { class: 'btn', onclick: () => {
     cfg.rules.push({ id: '', enabled: true, ...make() });
     renderRules(); changed();
@@ -4769,6 +4834,7 @@ function bindLanguage() {
     renderCameras();
     renderConsole();
     renderCharge();
+    renderPcMouseState();
     if (typeof queuePreview === 'function') queuePreview();
     changed();
     buildIndex({ keepView: true }); route({ keepView: true }); // a language is a new coat of paint on the same setting, not a move
@@ -4806,6 +4872,7 @@ function bindForm() {
       if (p === 'bridge.notifications') renderBridge();
       if (p === 'claude.answerQuestions') renderClaudeAnswers();
       if (p === 'photos.source' || p === 'photos.immichUrl' || p === 'photos.immichKey') renderPhotoSource();
+      if (p === 'pcMouse.position') renderPcMouseFields();
       changed();
     };
   });
@@ -4817,6 +4884,7 @@ function bindForm() {
   renderBridge();
   renderClaudeAnswers();
   renderPhotoSource();
+  renderPcMouseFields();
   $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
 }
 
@@ -4890,6 +4958,7 @@ async function loadInfo() {
     lhmStatus.dataset.i18n = lhmKey;
     if (lhmStatus.textContent !== lhmText) lhmStatus.textContent = lhmText;
     if ($('phoneMicCard')) { $('phoneMicCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPhoneMicState(); }
+    if ($('pcMouseCard')) { $('pcMouseCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPcMouseState(); }
     $('deviceBatteriesCard').hidden = osName !== 'windows'; // the Corsair reader is Windows only
     $('followComputerLockOption').style.display = osName === 'macos' ? '' : 'none';
     $('bridgeCard').style.display = osName === 'macos' ? '' : 'none';
@@ -4973,6 +5042,7 @@ function fillDefaults() {
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
     showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishSound: false, approvalSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'default', accent: '#2dd4bf' })) cfg.display[k] ??= v;
   cfg.charge ??= { enabled: false, min: 50, max: 80, method: 'ha' };
+  cfg.pcMouse = { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96, ...cfg.pcMouse };
   cfg.steam ??= { enabled: false };
   cfg.slack ??= { enabled: false };
   cfg.stocks ??= [];

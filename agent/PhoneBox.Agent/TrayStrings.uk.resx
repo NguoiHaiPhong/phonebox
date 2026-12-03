@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox не може запуститися: порт {0} зарезервований Windows. Зазвичай його звільняє перезавантаження комп’ютера. Щоб переглянути зарезервовані порти, виконайте: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Положення миші PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Вимкнено</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Лише гаряча клавіша (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Лівий край</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Правий край</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Верхній край</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Нижній край</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Верхній лівий кут</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Верхній правий кут</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Нижній лівий кут</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Нижній правий кут</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Діапазон і розмір кута…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Мишу ПК вимкнено</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Миша ПК недоступна</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Перенести мишу в PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Перенести мишу в PhoneBox (клавіша зайнята)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Повернути мишу у Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Повернути мишу у Windows (клавіша зайнята)</value>
+    </data>
 </root>

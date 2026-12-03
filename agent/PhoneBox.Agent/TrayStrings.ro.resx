@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox nu poate porni: portul {0} este rezervat de Windows. De obicei, repornirea computerului îl eliberează. Pentru a vedea porturile rezervate, rulează: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Poziția mouse-ului PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Oprit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Doar scurtătură (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Marginea stângă</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Marginea dreaptă</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Marginea de sus</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Marginea de jos</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Colțul stânga sus</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Colțul dreapta sus</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Colțul stânga jos</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Colțul dreapta jos</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Interval și dimensiunea colțului…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Mouse-ul PC este oprit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Mouse PC indisponibil</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Mută mouse-ul pe PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Mută mouse-ul pe PhoneBox (scurtătură ocupată)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Readu mouse-ul în Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Readu mouse-ul în Windows (scurtătură ocupată)</value>
+    </data>
 </root>

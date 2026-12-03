@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox không thể khởi động: cổng {0} bị Windows giữ trước. Khởi động lại máy tính thường sẽ giải phóng cổng này. Để xem các cổng được giữ trước, hãy chạy: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Vị trí chuyển chuột sang PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Tắt</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Chỉ dùng phím tắt (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Cạnh trái</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Cạnh phải</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Cạnh trên</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Cạnh dưới</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Góc trên bên trái</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Góc trên bên phải</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Góc dưới bên trái</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Góc dưới bên phải</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Phạm vi cạnh &amp; kích thước góc…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Chuột máy tính đang tắt</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Chuột máy tính không khả dụng</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Chuyển chuột sang PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Chuyển chuột sang PhoneBox (phím tắt đang bị chiếm)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Đưa chuột về Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Đưa chuột về Windows (phím tắt đang bị chiếm)</value>
+    </data>
 </root>

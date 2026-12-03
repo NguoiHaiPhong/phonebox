@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox kan niet starten: poort {0} is door Windows gereserveerd. Een herstart van de computer maakt hem meestal vrij. Voer dit uit om de gereserveerde poorten te zien: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox-muispositie</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Uit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Alleen sneltoets (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Linkerrand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Rechterrand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Bovenrand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Onderrand</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Linksbovenhoek</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Rechtsbovenhoek</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Linksonderhoek</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Rechtsonderhoek</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Bereik en hoekgrootte…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC-muis staat uit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC-muis niet beschikbaar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Muis naar PhoneBox verplaatsen (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Muis naar PhoneBox verplaatsen (sneltoets in gebruik)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Muis terug naar Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Muis terug naar Windows (sneltoets in gebruik)</value>
+    </data>
 </root>

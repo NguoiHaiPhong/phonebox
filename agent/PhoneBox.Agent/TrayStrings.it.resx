@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox non può avviarsi: la porta {0} è riservata da Windows. Di solito riavviare il computer la libera. Per vedere le porte riservate, esegui: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Posizione mouse PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Disattivato</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Solo scorciatoia (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Bordo sinistro</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Bordo destro</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Bordo superiore</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Bordo inferiore</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Angolo in alto a sinistra</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Angolo in alto a destra</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Angolo in basso a sinistra</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Angolo in basso a destra</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Intervallo e dimensione angolo…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Il mouse PC è disattivato</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Mouse PC non disponibile</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Sposta il mouse su PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Sposta il mouse su PhoneBox (scorciatoia in uso)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Riporta il mouse su Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Riporta il mouse su Windows (scorciatoia in uso)</value>
+    </data>
 </root>

@@ -57,6 +57,7 @@ public class UsbLinkTests
     [InlineData("POST", "/api/phone/battery")]
     [InlineData("GET", "/api/pair")]   // the phone keeps its Wi-Fi pairing data current over USB
     [InlineData("GET", "/api/proxy")]  // the panel's feed proxy
+    [InlineData("GET", "/api/pc-mouse/stream")] // native foreground panel mouse stream over USB only
     public void TheAppsKeyOpensThePhoneApi(string method, string path)
     {
         Assert.Equal(UsbLink.Access.Allowed, Linked().Authorize(method, path, "", "Bearer " + Key));
@@ -70,6 +71,9 @@ public class UsbLinkTests
     [InlineData("GET", "/api/pair/status")]
     [InlineData("POST", "/api/pair")]
     [InlineData("POST", "/api/proxy")]
+    [InlineData("POST", "/api/pc-mouse/stream")]
+    [InlineData("GET", "/api/pc-mouse/status")]
+    [InlineData("POST", "/api/pc-mouse/release")]
     [InlineData("GET", "/api/info")]
     [InlineData("POST", "/api/update/apply")]
     [InlineData("GET", "/api/latency")]
@@ -145,6 +149,14 @@ public class UsbLinkTests
         const string dump = "Packages:\n  Package [net.oxog.phonebox.deskpanel] (1a2b3c):\n    versionCode=43 minSdk=21 targetSdk=35\n    versionName=0.9.22\n";
         Assert.Equal("0.9.22", UsbLink.ParseVersionName(dump));
         Assert.Null(UsbLink.ParseVersionName("Unable to find package: net.oxog.phonebox.deskpanel"));
+    }
+
+    [Fact]
+    public void PcMouseEndpointsAreNeverExposedOverWifi()
+    {
+        Assert.False(Lan.AllowedOverLan("/api/pc-mouse/stream"));
+        Assert.False(Lan.AllowedOverLan("/api/pc-mouse/status"));
+        Assert.False(Lan.AllowedOverLan("/api/pc-mouse/release"));
     }
 
     [Fact]

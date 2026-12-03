@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>O PhoneBox não consegue iniciar: a porta {0} está reservada pelo Windows. Reiniciar o computador costuma libertá-la. Para ver as portas reservadas, execute: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Posição do rato PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Desligado</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Apenas atalho (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Margem esquerda</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Margem direita</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Margem superior</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Margem inferior</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Canto superior esquerdo</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Canto superior direito</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Canto inferior esquerdo</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Canto inferior direito</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Intervalo e tamanho do canto…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>O rato do PC está desligado</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Rato do PC indisponível</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Mover o rato para o PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Mover o rato para o PhoneBox (atalho em uso)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Devolver o rato ao Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Devolver o rato ao Windows (atalho em uso)</value>
+    </data>
 </root>

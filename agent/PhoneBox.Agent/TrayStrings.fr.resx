@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox ne peut pas démarrer : le port {0} est réservé par Windows. Redémarrer l'ordinateur le libère généralement. Pour afficher les ports réservés, exécutez : netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Position de la souris PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Désactivé</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Raccourci uniquement (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Bord gauche</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Bord droit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Bord supérieur</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Bord inférieur</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Coin supérieur gauche</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Coin supérieur droit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Coin inférieur gauche</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Coin inférieur droit</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Plage et taille des coins…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>La souris PC est désactivée</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Souris PC indisponible</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Déplacer la souris vers PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Déplacer la souris vers PhoneBox (raccourci utilisé)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Ramener la souris sur Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Ramener la souris sur Windows (raccourci utilisé)</value>
+    </data>
 </root>

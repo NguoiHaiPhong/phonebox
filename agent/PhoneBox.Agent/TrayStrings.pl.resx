@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>Nie można uruchomić PhoneBox: port {0} jest zarezerwowany przez system Windows. Ponowne uruchomienie komputera zwykle go zwalnia. Aby wyświetlić zarezerwowane porty, uruchom: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>Pozycja myszy PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Wyłączono</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Tylko skrót (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Lewa krawędź</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Prawa krawędź</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Górna krawędź</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Dolna krawędź</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Lewy górny róg</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Prawy górny róg</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Lewy dolny róg</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Prawy dolny róg</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Zakres i rozmiar rogu…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>Mysz PC jest wyłączona</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>Mysz PC niedostępna</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Przenieś mysz na PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Przenieś mysz na PhoneBox (skrót zajęty)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Wróć myszą do Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Wróć myszą do Windows (skrót zajęty)</value>
+    </data>
 </root>

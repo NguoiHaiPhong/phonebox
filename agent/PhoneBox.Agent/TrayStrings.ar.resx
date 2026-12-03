@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>تعذّر تشغيل PhoneBox: المنفذ ⁨{0}⁩ محجوز من Windows. إعادة تشغيل الكمبيوتر تحرّره عادةً. لعرض المنافذ المحجوزة، شغّل: ⁨netsh interface ipv4 show excludedportrange protocol=tcp⁩</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>موضع فأرة PhoneBox</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>إيقاف</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>الاختصار فقط (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>الحافة اليسرى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>الحافة اليمنى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>الحافة العلوية</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>الحافة السفلية</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>الزاوية العلوية اليسرى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>الزاوية العلوية اليمنى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>الزاوية السفلية اليسرى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>الزاوية السفلية اليمنى</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>النطاق وحجم الزاوية…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>فأرة الكمبيوتر متوقفة</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>فأرة الكمبيوتر غير متاحة</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>نقل الفأرة إلى PhoneBox (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>نقل الفأرة إلى PhoneBox (الاختصار مستخدم)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>إرجاع الفأرة إلى Windows (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>إرجاع الفأرة إلى Windows (الاختصار مستخدم)</value>
+    </data>
 </root>

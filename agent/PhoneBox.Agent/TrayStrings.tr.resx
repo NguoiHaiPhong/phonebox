@@ -54,4 +54,58 @@
     <data xml:space="preserve" name="portReserved">
         <value>PhoneBox başlatılamıyor: {0} numaralı port Windows tarafından ayrılmış. Bilgisayarı yeniden başlatmak genellikle portu serbest bırakır. Ayrılmış portları görmek için şunu çalıştırın: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+    <data xml:space="preserve" name="pcMousePosition">
+        <value>PhoneBox fare konumu</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseOff">
+        <value>Kapalı</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseShortcutOnly">
+        <value>Yalnızca kısayol (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseLeft">
+        <value>Sol kenar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseRight">
+        <value>Sağ kenar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTop">
+        <value>Üst kenar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottom">
+        <value>Alt kenar</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopLeft">
+        <value>Sol üst köşe</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseTopRight">
+        <value>Sağ üst köşe</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomLeft">
+        <value>Sol alt köşe</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseBottomRight">
+        <value>Sağ alt köşe</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseSettings">
+        <value>Aralık ve köşe boyutu…</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionOff">
+        <value>PC faresi kapalı</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionUnavailable">
+        <value>PC faresi kullanılamıyor</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMove">
+        <value>Fareyi PhoneBox’a geçir (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionMoveNoHotkey">
+        <value>Fareyi PhoneBox’a geçir (kısayol kullanımda)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturn">
+        <value>Fareyi Windows’a döndür (Ctrl+Alt+F9)</value>
+    </data>
+    <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
+        <value>Fareyi Windows’a döndür (kısayol kullanımda)</value>
+    </data>
 </root>
