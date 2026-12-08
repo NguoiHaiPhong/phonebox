@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Devolver el ratón a Windows (atajo en uso)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Modo de pantalla secundaria</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Iniciar pantalla secundaria (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Iniciar pantalla secundaria</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Detener pantalla secundaria (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Detener pantalla secundaria</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Extender escritorio</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Duplicar pantalla principal</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Ajustes de pantalla secundaria…</value>
+    </data>
 </root>

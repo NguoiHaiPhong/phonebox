@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>माउस को Windows पर वापस लाएँ (शॉर्टकट उपयोग में है)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले मोड</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले चालू करें (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले चालू करें</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले बंद करें (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले बंद करें</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>डेस्कटॉप विस्तारित करें</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>मुख्य स्क्रीन मिरर करें</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>सेकेंडरी डिस्प्ले सेटिंग्स…</value>
+    </data>
 </root>

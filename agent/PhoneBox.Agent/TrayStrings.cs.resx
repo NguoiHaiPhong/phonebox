@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Vrátit myš do Windows (zkratka je obsazená)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Režim druhého displeje</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Spustit druhý displej (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Spustit druhý displej</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Zastavit druhý displej (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Zastavit druhý displej</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Rozšířit plochu</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Zrcadlit hlavní displej</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Nastavení druhého displeje…</value>
+    </data>
 </root>

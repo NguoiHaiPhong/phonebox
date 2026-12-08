@@ -87,6 +87,8 @@ public sealed class AgentConfig
     public PhoneMicConfig PhoneMic { get; set; } = new();
     /// <summary>PC mouse sharing into the foreground Android PhoneBox app over USB (Windows).</summary>
     public PcMouseConfig PcMouse { get; set; } = new();
+    /// <summary>Secondary display (extended/mirror Windows monitor streamed over USB to PhoneBox).</summary>
+    public SecondaryDisplayConfig SecondaryDisplay { get; set; } = new();
 
     /// <summary>The pages a phone shows: its own selection (Settings › Phones), or all of them.</summary>
     public IEnumerable<PageConfig> PagesFor(string? deviceId)
@@ -139,7 +141,7 @@ public sealed class AgentConfig
         shortcuts = Shortcuts.Select(s =>
         {
             var pic = shortcutIcon?.Invoke(s);
-            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
+            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd or PhoneDevices.DisplayCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
         }),
         // names, what a rule reacts to and its action (the phone keeps a rule's page and, for the "night" action,
         // shows the night screen while the rule is active); what a rule matches on stays here
@@ -755,6 +757,33 @@ public sealed class PcMouseConfig
     public int CornerSize { get; set; } = 96;
 }
 
+/// <summary>
+/// Secondary display streaming configuration (Windows). Uses Parsec Virtual Display Adapter when installed to create a
+/// real extended Windows monitor, or mirrors the primary display, and streams frames over the USB tunnel.
+/// </summary>
+public sealed class SecondaryDisplayConfig
+{
+    public const int MinFps = 10;
+    public const int MaxFps = 60;
+    public const int MinBitrateKbps = 1000;
+    public const int MaxBitrateKbps = 20000;
+
+    /// <summary>"extend" (virtual display via Parsec VDD or existing second monitor) or "mirror" (primary monitor).</summary>
+    public string Mode { get; set; } = "extend";
+    /// <summary>Requested virtual display resolution: "1024x600", "1280x720", "1366x768", "1280x800", or "native".</summary>
+    public string Resolution { get; set; } = "1280x720";
+    /// <summary>Placement relative to the primary display: "right", "left", "top", or "bottom".</summary>
+    public string Position { get; set; } = "right";
+    /// <summary>Target capture frame rate (10–60).</summary>
+    public int Fps { get; set; } = 30;
+    /// <summary>Target video bitrate in kbps (1000–20000).</summary>
+    public int BitrateKbps { get; set; } = 4000;
+    /// <summary>Forward touch gestures from the Android display back to Windows.</summary>
+    public bool TouchInput { get; set; } = true;
+    /// <summary>Preferred video codec: "auto", "h264", or "mjpeg".</summary>
+    public string Codec { get; set; } = "auto";
+}
+
 public sealed class ObsConfig
 {
     public bool Enabled { get; set; }
@@ -1025,6 +1054,24 @@ public sealed partial class ConfigStore(string path)
         return Conflict;
     }
 
+    /// <summary>Updates only the secondary display settings in config.json without disturbing other settings.</summary>
+    internal string? UpdateSecondaryDisplay(Action<SecondaryDisplayConfig> edit)
+    {
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            var current = Get();
+            var version = Version;
+            var json = JsonSerializer.Serialize(current, WriteOpts);
+            var copy = JsonSerializer.Deserialize<AgentConfig>(json, ReadOpts);
+            if (copy is null) return "Could not read settings";
+            copy.SecondaryDisplay ??= new();
+            edit(copy.SecondaryDisplay);
+            var err = Save(JsonSerializer.Serialize(copy, WriteOpts), version);
+            if (err != Conflict) return err;
+        }
+        return Conflict;
+    }
+
     /// <summary>
     /// Validates and saves the settings. Returns an error message, or null on success. With
     /// <paramref name="expectedVersion"/> (the <see cref="Version"/> the caller loaded), a save over a newer file is
@@ -1257,6 +1304,7 @@ public sealed partial class ConfigStore(string path)
         mic.Gain = double.IsFinite(mic.Gain) ? Math.Clamp(mic.Gain, 0, 8) : 1;
         mic.ServerPath = string.IsNullOrWhiteSpace(mic.ServerPath) ? null : mic.ServerPath.Trim();
         c.PcMouse = PcMouseZones.NormalizeConfig(c.PcMouse);
+        c.SecondaryDisplay = SecondaryDisplayLogic.NormalizeConfig(c.SecondaryDisplay);
         c.Discord ??= new();
         c.Discord.ClientId = string.IsNullOrWhiteSpace(c.Discord.ClientId) ? null : c.Discord.ClientId.Trim();
         c.Discord.ClientSecret = string.IsNullOrWhiteSpace(c.Discord.ClientSecret) ? null : c.Discord.ClientSecret.Trim();

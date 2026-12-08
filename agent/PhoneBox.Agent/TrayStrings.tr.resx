@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Fareyi Windows’a döndür (kısayol kullanımda)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>İkincil ekran modu</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>İkincil ekranı başlat (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>İkincil ekranı başlat</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>İkincil ekranı durdur (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>İkincil ekranı durdur</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Masaüstünü genişlet</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Ana ekranı yansıt</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>İkincil ekran ayarları…</value>
+    </data>
 </root>

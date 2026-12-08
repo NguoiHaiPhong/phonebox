@@ -67,7 +67,7 @@ export const $ = (id) => document.getElementById(id);
 // The native bridge (window.Android) is in every frame, sandboxed widgets included, so each call carries a key that only
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setBrightness', 'setHomeScreen', 'setOrientation',
-  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'deviceInfo', 'setDeviceSensorsWatch'];
+  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute',   'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'deviceInfo', 'setDeviceSensorsWatch', 'startSecondaryDisplay', 'stopSecondaryDisplay'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__phoneboxKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
@@ -2546,6 +2546,11 @@ export function openOverview() {
   $('ovGrid').replaceChildren(...pages.map(tile));
   renderRulesBtn();
   renderAodBtn();
+  const od = $('ovDisplay');
+  if (od) {
+    od.hidden = PREVIEW || !bridge?.startSecondaryDisplay;
+    od.replaceChildren(icon('monitor', 'm'), t('panel.secondaryDisplay'));
+  }
   // the phone's own Phone bridge screen (clipboard sharing with a Mac): only inside the Android app, and only when the agent
   // says it has a bridge (macOS). A Windows or Linux agent, or one from before the bridge, sends no such flag: no button.
   const ob = $('ovBridge');
@@ -2580,6 +2585,7 @@ export function switchPc(pc) {
 export function closeOverview() { $('overview').hidden = true; }
 $('overview').addEventListener('click', closeOverview);
 $('ovRules').addEventListener('click', (e) => { e.stopPropagation(); toggleRulesPause(); });
+$('ovDisplay')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.startSecondaryDisplay?.(''); });
 $('ovAod').addEventListener('click', (e) => { e.stopPropagation(); haptic(); setAod(!aodOn); });
 $('nAodExit').addEventListener('click', (e) => { e.stopPropagation(); setAod(false); });
 document.body.classList.toggle('aod', aodOn);

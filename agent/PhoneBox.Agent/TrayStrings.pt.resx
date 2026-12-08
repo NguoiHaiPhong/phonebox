@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Devolver o rato ao Windows (atalho em uso)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Modo de ecrã secundário</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Iniciar ecrã secundário (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Iniciar ecrã secundário</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Parar ecrã secundário (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Parar ecrã secundário</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Expandir ambiente de trabalho</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Espelhar ecrã principal</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Definições de ecrã secundário…</value>
+    </data>
 </root>

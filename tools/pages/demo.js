@@ -69,6 +69,7 @@
       weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
       night: { enabled: false, start: '00:30', end: '07:30', brightness: 0.02 },
       pcMouse: { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96 },
+      secondaryDisplay: { mode: 'extend', resolution: '1280x720', position: 'right', fps: 30, bitrateKbps: 4000, touchInput: true, codec: 'auto' },
       display: { appearance: null, showSeconds: true, hour12: false, idleReturnSec: 0, vibrate: true, volumeKeys: true, orientation: 'landscape', theme: 'default', accent: '#2dd4bf',
         pixelShift: false, idleDimMin: 0,
         artTint: true, autoBrightness: false, nightWhenDark: false, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, pin: false, homeScreen: false, keepAwake: true, openOnConnect: true, followComputerLock: false,
@@ -1182,6 +1183,12 @@
       return json({ connected: true, active: false, capture: null, position: null, movements: 0, available: true, hotkeyAvailable: true, config: pm });
     }
     if (path === '/api/pc-mouse/release' && method === 'POST') return json({ ok: true });
+    if (path === '/api/secondary-display/status') {
+      const sd = (await config()).secondaryDisplay || { mode: 'extend', resolution: '1280x720', position: 'right', fps: 30, bitrateKbps: 4000, touchInput: true, codec: 'auto' };
+      return json({ active: false, starting: false, supported: true, ...sd, actualMode: sd.mode, activeCodec: 'h264', encoder: 'libx264', width: 1024, height: 576, srcWidth: 1280, srcHeight: 720, vddAvailable: true, vddVersion: '0.45', vddActive: false, custom1024x600Installed: false, ffmpegAvailable: true, clients: 0, framesSent: 0, bytesPerSec: 0, hotkeyAvailable: true, lastError: null });
+    }
+    if ((path === '/api/secondary-display/start' || path === '/api/secondary-display/stop' || path === '/api/secondary-display/toggle') && method === 'POST')
+      return json({ active: path.endsWith('/start'), ok: true });
     // Pairing over Wi-Fi: a placeholder pattern instead of real QR codes (the demo has no agent to pair with)
     if (path === '/api/pair/start' && method === 'POST') {
       const box = (label) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><rect width="29" height="29" fill="#fff"/>${

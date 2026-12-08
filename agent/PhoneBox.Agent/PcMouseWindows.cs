@@ -76,7 +76,7 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
             FinishCapture();
             return;
         }
-        if (Settings.Edge == PcMouseEdge.Off || !Available || !MouseButtonsUp()) return;
+        if (_mouse.Suspended || Settings.Edge == PcMouseEdge.Off || !Available || !MouseButtonsUp()) return;
         if (_desktopPosition is { } tracked)
             BeginCapture(Settings with { Edge = PcMouseEdge.ShortcutOnly }, new Point { X = tracked.X, Y = tracked.Y });
         else if (GetPhysicalCursorPos(out var point))
@@ -153,7 +153,7 @@ internal sealed class PcMouseWindows : NativeWindow, IDisposable
     private bool AtTrigger(Point point)
     {
         var settings = Settings;
-        if (!settings.IsAutoTransfer) return false;
+        if (_mouse.Suspended || !settings.IsAutoTransfer) return false;
         var screen = ScreenAt(point);
         if (screen.IsEmpty) return false;
         var desktop = VirtualDesktop();

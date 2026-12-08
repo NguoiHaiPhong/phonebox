@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>マウスを Windows に戻す（ショートカット使用中）</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>サブディスプレイモード</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>サブディスプレイを開始 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>サブディスプレイを開始</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>サブディスプレイを停止 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>サブディスプレイを停止</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>デスクトップを拡張</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>メイン画面をミラーリング</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>サブディスプレイ設定…</value>
+    </data>
 </root>

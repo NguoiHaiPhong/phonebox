@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Muis terug naar Windows (sneltoets in gebruik)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Modus tweede scherm</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Tweede scherm starten (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Tweede scherm starten</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Tweede scherm stoppen (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Tweede scherm stoppen</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Bureaublad uitbreiden</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Hoofdscherm spiegelen</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Instellingen tweede scherm…</value>
+    </data>
 </root>

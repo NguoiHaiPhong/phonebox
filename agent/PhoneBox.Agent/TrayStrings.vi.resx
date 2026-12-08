@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Đưa chuột về Windows (phím tắt đang bị chiếm)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Chế độ màn hình phụ</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Bật màn hình phụ (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Bật màn hình phụ</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Tắt màn hình phụ (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Tắt màn hình phụ</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Mở rộng màn hình (Extend)</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Nhân bản màn hình chính (Mirror)</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Cài đặt màn hình phụ…</value>
+    </data>
 </root>

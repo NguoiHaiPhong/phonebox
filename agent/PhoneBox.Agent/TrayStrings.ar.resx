@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>إرجاع الفأرة إلى Windows (الاختصار مستخدم)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>وضع الشاشة الثانوية</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>تشغيل الشاشة الثانوية (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>تشغيل الشاشة الثانوية</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>إيقاف الشاشة الثانوية (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>إيقاف الشاشة الثانوية</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>توسيع سطح المكتب</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>نسخ الشاشة الرئيسية</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>إعدادات الشاشة الثانوية…</value>
+    </data>
 </root>

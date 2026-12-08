@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>마우스를 Windows로 되돌리기 (단축키 사용 중)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>보조 디스플레이 모드</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>보조 디스플레이 시작 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>보조 디스플레이 시작</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>보조 디스플레이 중지 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>보조 디스플레이 중지</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>데스크톱 확장</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>주 화면 미러링</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>보조 디스플레이 설정…</value>
+    </data>
 </root>

@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Ramener la souris sur Windows (raccourci utilisé)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Mode écran secondaire</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Démarrer l’écran secondaire (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Démarrer l’écran secondaire</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Arrêter l’écran secondaire (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Arrêter l’écran secondaire</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Étendre le bureau</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Dupliquer l’écran principal</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Paramètres d’écran secondaire…</value>
+    </data>
 </root>

@@ -11,10 +11,12 @@ namespace PhoneBox.Agent;
 public static class PhoneDevices
 {
     public const string MicCmd = "builtin:phone-mic";
+    public const string DisplayCmd = "builtin:secondary-display";
 
     public static PhoneMic? Mic { get; set; }
+    public static SecondaryDisplay? Display { get; set; }
 
-    public static bool IsCommand(string? cmd) => cmd is MicCmd;
+    public static bool IsCommand(string? cmd) => cmd is MicCmd or DisplayCmd;
 
     /// <summary>Runs one of the commands; throws with a message for the phone when it cannot.</summary>
     public static void Run(string cmd, string? args)
@@ -30,9 +32,22 @@ public static class PhoneDevices
                     default: mic.Toggle(); break;
                 }
                 break;
+            case DisplayCmd:
+                if (Display is not { } display) throw new InvalidOperationException("secondary display is not available on this computer");
+                switch ((args ?? "").Trim().ToLowerInvariant())
+                {
+                    case "stop" or "off": display.Stop("shortcut"); break;
+                    case "start" or "on": _ = display.StartAsync(); break;
+                    case "extend": _ = display.StartAsync("extend"); break;
+                    case "mirror": _ = display.StartAsync("mirror"); break;
+                    default: _ = display.ToggleAsync(); break;
+                }
+                break;
         }
     }
 
     /// <summary>A toggle key's state: the mic counts as on while it is live and not muted.</summary>
     public static bool? MicOn => Mic is { Enabled: true } m ? m.State == "live" && !m.Muted : null;
+    /// <summary>A toggle key's state: secondary display counts as on while active.</summary>
+    public static bool? DisplayOn => Display?.Active;
 }

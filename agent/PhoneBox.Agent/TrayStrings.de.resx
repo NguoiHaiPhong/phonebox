@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Maus zu Windows zurückbringen (Kürzel belegt)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Zweitbildschirm-Modus</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Zweitbildschirm starten (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Zweitbildschirm starten</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Zweitbildschirm stoppen (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Zweitbildschirm stoppen</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Desktop erweitern</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Hauptbildschirm spiegeln</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Zweitbildschirm-Einstellungen…</value>
+    </data>
 </root>

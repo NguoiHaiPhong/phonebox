@@ -870,6 +870,56 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <div class="row" style="margin-top:6px"><button class="btn sm" id="pcMouseRelease" data-i18n="s.pcMouse.release">Return mouse to Windows</button><span class="hint" id="pcMouseState"></span></div>
       </div>
 
+      <div class="card" data-area="device" id="secondaryDisplayCard">
+        <h3 data-i18n="s.sd.title">Secondary display</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.sd.hint">Use your Android device as a Windows extended or mirrored monitor over USB. Press Ctrl+Alt+F10 or tap the button below to switch between the PhoneBox dashboard and Secondary display.</p>
+        <div class="grid2">
+          <div class="field">
+            <label data-i18n="s.sd.mode">Display mode</label>
+            <select data-bind="secondaryDisplay.mode" id="sdMode">
+              <option value="extend" data-i18n="s.sd.mode.extend">Extend desktop (second monitor)</option>
+              <option value="mirror" data-i18n="s.sd.mode.mirror">Mirror primary display</option>
+            </select>
+          </div>
+          <div class="field" id="sdPosRow">
+            <label data-i18n="s.sd.position">Monitor position</label>
+            <select data-bind="secondaryDisplay.position" id="sdPosition">
+              <option value="right" data-i18n="s.sd.pos.right">Right of main monitor</option>
+              <option value="left" data-i18n="s.sd.pos.left">Left of main monitor</option>
+              <option value="top" data-i18n="s.sd.pos.top">Above main monitor</option>
+              <option value="bottom" data-i18n="s.sd.pos.bottom">Below main monitor</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field" id="sdResRow">
+            <label data-i18n="s.sd.resolution">Resolution</label>
+            <select data-bind="secondaryDisplay.resolution" id="sdResolution">
+              <option value="1024x600">1024 × 600</option>
+              <option value="1280x720">1280 × 720 (HD)</option>
+              <option value="1366x768">1366 × 768</option>
+              <option value="1280x800">1280 × 800</option>
+              <option value="native" data-i18n="s.sd.res.native">Match device screen (native)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="s.sd.codec">Video codec</label>
+            <select data-bind="secondaryDisplay.codec" id="sdCodec">
+              <option value="auto" data-i18n="s.sd.codec.auto">Auto (H.264 hardware, fallback MJPEG)</option>
+              <option value="h264" data-i18n="s.sd.codec.h264">H.264 (FFmpeg)</option>
+              <option value="mjpeg" data-i18n="s.sd.codec.mjpeg">MJPEG (no FFmpeg required)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field"><label data-i18n="s.sd.fps">Frame rate (FPS)</label><input type="number" min="10" max="60" step="5" data-bind="secondaryDisplay.fps" data-type="int"></div>
+          <div class="field"><label data-i18n="s.sd.bitrate">Bitrate (kbps)</label><input type="number" min="1000" max="20000" step="500" data-bind="secondaryDisplay.bitrateKbps" data-type="int"></div>
+        </div>
+        <label class="check" style="margin:6px 0 8px"><input type="checkbox" data-bind="secondaryDisplay.touchInput"> <span data-i18n="s.sd.touch">Forward touch gestures to Windows (tap, drag, long-press right-click, 2-finger scroll)</span></label>
+        <p class="hint" id="sdCustomResHint" hidden style="margin:0 0 8px" data-i18n="s.sd.customResNote">Tip: run enable-1024x600-vdd.cmd once as Admin to add exact 1024×600 to Parsec VDD; otherwise 1280×720 is used.</p>
+        <div class="row" style="margin-top:6px"><button class="btn sm" id="sdToggle" data-i18n="s.sd.start">Start secondary display</button><span class="hint" id="sdState"></span></div>
+      </div>
+
       <div class="card" data-status="night.enabled" data-area="device">
         <h3 data-i18n="s.night.title">Night mode</h3>
         <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span data-i18n="s.night.enable">Dim the screen at night and show only the clock</span></div>
@@ -1236,6 +1286,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 <script src="../panel/locale-zz-prayer.js"></script>
 <script src="../panel/locale-zz-pc-mouse.js"></script>
 <script src="../panel/locale-zz-device-monitor.js"></script>
+<script src="../panel/locale-zz-secondary-display.js"></script>
 <script src="../panel/i18n.js"></script>
 <script src="../panel/appearance.js"></script>
 <script>
@@ -3393,6 +3444,57 @@ if ($('pcMouseRelease')) {
 }
 setInterval(renderPcMouseState, 2000);
 
+function renderSecondaryDisplayFields() {
+  const mode = cfg?.secondaryDisplay?.mode || 'extend';
+  const isExtend = mode !== 'mirror';
+  if ($('sdPosRow')) $('sdPosRow').hidden = !isExtend;
+  if ($('sdResRow')) $('sdResRow').hidden = !isExtend;
+}
+async function renderSecondaryDisplayState() {
+  if (document.hidden || !$('sdState') || osName !== 'windows') return;
+  try {
+    const s = await (await fetch('/api/secondary-display/status', { cache: 'no-store' })).json();
+    const parts = [];
+    if (s.active) {
+      parts.push(t('s.sd.stateActive'));
+      if (s.srcWidth && s.srcHeight) parts.push(`${s.srcWidth}×${s.srcHeight}`);
+      if (s.encoder) parts.push(s.encoder);
+      if (s.bytesPerSec > 0) parts.push(`${(s.bytesPerSec * 8 / 1e6).toFixed(1)} Mbps`);
+    } else {
+      parts.push(t('s.sd.stateReady'));
+      if (s.vddAvailable && s.vddVersion) parts.push(t('s.sd.vddReady', { ver: s.vddVersion }));
+      else if (!s.vddAvailable) parts.push(t('s.sd.vddMissing'));
+      if (s.encoder) parts.push(s.encoder);
+    }
+    if (s.hotkeyAvailable === false) parts.push(t('s.sd.hotkeyInUse'));
+    if (s.lastError) parts.push(s.lastError);
+    $('sdState').textContent = parts.join(' · ');
+    const btn = $('sdToggle');
+    if (btn) {
+      btn.textContent = t(s.active ? 's.sd.stop' : 's.sd.start');
+      btn.dataset.i18n = s.active ? 's.sd.stop' : 's.sd.start';
+      btn.disabled = !!s.starting;
+    }
+    const want1024 = (cfg?.secondaryDisplay?.mode || 'extend') !== 'mirror' && (cfg?.secondaryDisplay?.resolution === '1024x600' || cfg?.secondaryDisplay?.resolution === 'native');
+    if ($('sdCustomResHint')) $('sdCustomResHint').hidden = !(want1024 && s.vddAvailable && !s.custom1024x600Installed);
+  } catch (_) { $('sdState').textContent = ''; }
+}
+if ($('sdToggle')) {
+  $('sdToggle').onclick = async () => {
+    $('sdToggle').disabled = true;
+    try {
+      const r = await fetch('/api/secondary-display/toggle', { method: 'POST' });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        if (j.error) toast(j.error, true);
+      }
+    } catch (_) {}
+    await renderSecondaryDisplayState();
+    $('sdToggle').disabled = false;
+  };
+}
+setInterval(renderSecondaryDisplayState, 2000);
+
 $('obsTest').onclick = async () => {
   $('obsState').textContent = 'connecting…';
   try {
@@ -3727,7 +3829,7 @@ const RULE_PRESETS = [
 let activeRules = [];
 
 function renderRules() {
-  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false }; cfg.pcMouse = { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96, ...cfg.pcMouse }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
+  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false }; cfg.pcMouse = { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96, ...cfg.pcMouse }; cfg.secondaryDisplay = { mode: 'extend', resolution: '1280x720', position: 'right', fps: 30, bitrateKbps: 4000, touchInput: true, codec: 'auto', ...cfg.secondaryDisplay }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
   $('rulePresets').replaceChildren(...RULE_PRESETS.map(([label, make]) => h('button', { class: 'btn', onclick: () => {
     cfg.rules.push({ id: '', enabled: true, ...make() });
     renderRules(); changed();
@@ -4836,6 +4938,7 @@ function bindLanguage() {
     renderConsole();
     renderCharge();
     renderPcMouseState();
+    renderSecondaryDisplayState();
     if (typeof queuePreview === 'function') queuePreview();
     changed();
     buildIndex({ keepView: true }); route({ keepView: true }); // a language is a new coat of paint on the same setting, not a move
@@ -4874,6 +4977,7 @@ function bindForm() {
       if (p === 'claude.answerQuestions') renderClaudeAnswers();
       if (p === 'photos.source' || p === 'photos.immichUrl' || p === 'photos.immichKey') renderPhotoSource();
       if (p === 'pcMouse.position') renderPcMouseFields();
+      if (p === 'secondaryDisplay.mode' || p === 'secondaryDisplay.resolution') { renderSecondaryDisplayFields(); renderSecondaryDisplayState(); }
       changed();
     };
   });
@@ -4886,6 +4990,7 @@ function bindForm() {
   renderClaudeAnswers();
   renderPhotoSource();
   renderPcMouseFields();
+  renderSecondaryDisplayFields();
   $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
 }
 
@@ -4960,6 +5065,7 @@ async function loadInfo() {
     if (lhmStatus.textContent !== lhmText) lhmStatus.textContent = lhmText;
     if ($('phoneMicCard')) { $('phoneMicCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPhoneMicState(); }
     if ($('pcMouseCard')) { $('pcMouseCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPcMouseState(); }
+    if ($('secondaryDisplayCard')) { $('secondaryDisplayCard').hidden = osName !== 'windows'; if (osName === 'windows') renderSecondaryDisplayState(); }
     $('deviceBatteriesCard').hidden = osName !== 'windows'; // the Corsair reader is Windows only
     $('followComputerLockOption').style.display = osName === 'macos' ? '' : 'none';
     $('bridgeCard').style.display = osName === 'macos' ? '' : 'none';
@@ -5044,6 +5150,7 @@ function fillDefaults() {
     showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishSound: false, approvalSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'default', accent: '#2dd4bf' })) cfg.display[k] ??= v;
   cfg.charge ??= { enabled: false, min: 50, max: 80, method: 'ha' };
   cfg.pcMouse = { position: 'right', rangeStart: 0, rangeEnd: 100, cornerSize: 96, ...cfg.pcMouse };
+  cfg.secondaryDisplay = { mode: 'extend', resolution: '1280x720', position: 'right', fps: 30, bitrateKbps: 4000, touchInput: true, codec: 'auto', ...cfg.secondaryDisplay };
   cfg.steam ??= { enabled: false };
   cfg.slack ??= { enabled: false };
   cfg.stocks ??= [];

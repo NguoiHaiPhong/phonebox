@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Devolver o mouse para o Windows (atalho em uso)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Modo de tela secundária</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Iniciar tela secundária (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Iniciar tela secundária</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Parar tela secundária (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Parar tela secundária</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Estender área de trabalho</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Espelhar tela principal</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Configurações de tela secundária…</value>
+    </data>
 </root>

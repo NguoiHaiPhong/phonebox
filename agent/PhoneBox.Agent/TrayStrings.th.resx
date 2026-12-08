@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>คืนเมาส์กลับไปยัง Windows (ปุ่มลัดถูกใช้งานอยู่)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>โหมดหน้าจอเสริม</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>เปิดหน้าจอเสริม (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>เปิดหน้าจอเสริม</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>ปิดหน้าจอเสริม (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>ปิดหน้าจอเสริม</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>ขยายหน้าจอเดสก์ท็อป</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>สะท้อนหน้าจอหลัก</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>ตั้งค่าหน้าจอเสริม…</value>
+    </data>
 </root>

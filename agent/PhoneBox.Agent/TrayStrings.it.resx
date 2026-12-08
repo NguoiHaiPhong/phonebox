@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Riporta il mouse su Windows (scorciatoia in uso)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Modalità schermo secondario</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Avvia schermo secondario (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Avvia schermo secondario</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Arresta schermo secondario (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Arresta schermo secondario</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Estendi desktop</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Duplica schermo principale</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Impostazioni schermo secondario…</value>
+    </data>
 </root>

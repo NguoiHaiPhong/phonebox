@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Readu mouse-ul în Windows (scurtătură ocupată)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Mod ecran secundar</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Pornește ecranul secundar (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Pornește ecranul secundar</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Oprește ecranul secundar (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Oprește ecranul secundar</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Extinde desktopul</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Oglindește ecranul principal</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Setări ecran secundar…</value>
+    </data>
 </root>

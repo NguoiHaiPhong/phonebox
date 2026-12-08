@@ -166,6 +166,7 @@ AddMonitor<ChargeGuard>(builder.Services);
 // the phone's microphone into a virtual cable (off by default)
 AddMonitor<PhoneMic>(builder.Services);
 builder.Services.AddSingleton<PcMouse>();
+builder.Services.AddSingleton<SecondaryDisplay>();
 builder.Services.AddHostedService<Tray>();
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
@@ -198,6 +199,8 @@ if (portProblem is "in-use" or "reserved")
 {
     // the phone acts on it through a shortcut command and reads it in /api/state (see PhoneDevices)
     PhoneDevices.Mic = app.Services.GetRequiredService<PhoneMic>();
+    PhoneDevices.Display = app.Services.GetRequiredService<SecondaryDisplay>();
+    app.Lifetime.ApplicationStopping.Register(() => app.Services.GetRequiredService<SecondaryDisplay>().Stop("shutdown"));
 }
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
@@ -303,7 +306,8 @@ var timings = new RequestTimings();
 app.Use(async (ctx, next) =>
 {
     if (!ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/api/stream")
-        || ctx.Request.Path == "/api/bridge/stream" || ctx.Request.Path == "/api/pc-mouse/stream") { await next(ctx); return; }
+        || ctx.Request.Path == "/api/bridge/stream" || ctx.Request.Path == "/api/pc-mouse/stream"
+        || ctx.Request.Path == "/api/secondary-display/stream") { await next(ctx); return; }
     var started = System.Diagnostics.Stopwatch.GetTimestamp();
     try { await next(ctx); }
     finally
@@ -335,6 +339,41 @@ app.MapGet("/api/pc-mouse/stream", (HttpContext context, PcMouse mouse, IHostApp
 });
 app.MapGet("/api/pc-mouse/status", (PcMouse mouse, ConfigStore cfg) => Results.Json(mouse.Status(cfg.Get().PcMouse)));
 app.MapPost("/api/pc-mouse/release", (PcMouse mouse) => { mouse.Release(); return Results.Ok(); });
+// Secondary display video stream is reachable only through the authenticated USB tunnel.
+app.MapGet("/api/secondary-display/stream", (HttpContext context, SecondaryDisplay display, IHostApplicationLifetime life) =>
+{
+    if (context.Connection.LocalPort == usb.Port) return display.StreamAsync(context, life.ApplicationStopping);
+    context.Response.StatusCode = StatusCodes.Status404NotFound;
+    return Task.CompletedTask;
+});
+app.MapGet("/api/secondary-display/status", (SecondaryDisplay display) => Results.Json(display.Status()));
+app.MapPost("/api/secondary-display/start", async (string? mode, SecondaryDisplay display, CancellationToken ct) =>
+{
+    var res = await display.StartAsync(mode, ct);
+    return res.Ok ? Results.Json(display.Status()) : Results.BadRequest(new { error = res.Error ?? "Could not start secondary display" });
+});
+app.MapPost("/api/secondary-display/stop", (SecondaryDisplay display) =>
+{
+    display.Stop("api");
+    return Results.Json(display.Status());
+});
+app.MapPost("/api/secondary-display/toggle", async (SecondaryDisplay display, CancellationToken ct) =>
+{
+    var res = await display.ToggleAsync(ct);
+    return res.Ok ? Results.Json(display.Status()) : Results.BadRequest(new { error = res.Error ?? "Could not toggle secondary display" });
+});
+app.MapPost("/api/secondary-display/input", async (HttpRequest req, SecondaryDisplay display) =>
+{
+    if (req.ContentLength is > 4096) return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+    try
+    {
+        var input = await JsonSerializer.DeserializeAsync<SecondaryDisplayInputEvent>(req.Body, ConfigStore.ReadOpts);
+        if (input is null) return Results.BadRequest();
+        display.HandleInput(input);
+        return Results.Ok();
+    }
+    catch (JsonException) { return Results.BadRequest(); }
+});
 app.UseRouting();
 app.Use(gate.InvokeAsync);
 
@@ -470,7 +509,7 @@ app.MapGet("/api/settings", (HttpRequest req, ConfigStore cfg, HttpResponse res)
     return Results.Text(settings.ToJsonString(ConfigStore.WriteOpts), "application/json; charset=utf-8");
 });
 
-app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, PcMouse pcMouse, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
+app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, PcMouse pcMouse, SecondaryDisplay secondaryDisplay, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
 {
     if (req.ContentType?.StartsWith("application/json") != true) return Results.StatusCode(415);
     using var r = new StreamReader(req.Body);
@@ -520,6 +559,7 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
     photos.SettingsSaved();
     cameras.SettingsSaved();
     pcMouse.NotifySettingsChanged();
+    if (secondaryDisplay.Active) _ = secondaryDisplay.ApplySettingsAsync();
     deck.ReconcileRadios(waitForGate: true);
     icons.Cleanup(() => cfg.Get().Shortcuts.Select(s => s.Id)); // drop uploads for shortcuts that got deleted
     ShortcutIcons.ClearHasIconCache();
@@ -711,6 +751,7 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true)
         toggles = Shortcuts.States(sp.GetRequiredService<ConfigStore>().Get(), push, sp.GetRequiredService<AudioControl>()),
         cycles = Shortcuts.CycleStates(sp.GetRequiredService<ConfigStore>().Get()),
         phoneMic = sp.GetRequiredService<PhoneMic>().PhoneState(),
+        secondaryDisplay = sp.GetRequiredService<SecondaryDisplay>().PhoneState(),
     };
 }
 

@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Wróć myszą do Windows (skrót zajęty)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Tryb drugiego ekranu</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Uruchom drugi ekran (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Uruchom drugi ekran</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Zatrzymaj drugi ekran (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Zatrzymaj drugi ekran</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Rozszerz pulpit</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Duplikuj główny ekran</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Ustawienia drugiego ekranu…</value>
+    </data>
 </root>

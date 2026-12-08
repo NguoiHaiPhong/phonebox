@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Вернуть мышь в Windows (клавиша занята)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Режим второго экрана</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Включить второй экран (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Включить второй экран</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Выключить второй экран (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Выключить второй экран</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Расширить рабочий стол</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Дублировать основной экран</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Настройки второго экрана…</value>
+    </data>
 </root>

@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Kembalikan mouse ke Windows (pintasan dipakai)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Mode layar sekunder</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Mulai layar sekunder (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Mulai layar sekunder</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Hentikan layar sekunder (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Hentikan layar sekunder</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Perluas desktop</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Cerminkan layar utama</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Pengaturan layar sekunder…</value>
+    </data>
 </root>

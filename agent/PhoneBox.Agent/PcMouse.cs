@@ -274,17 +274,28 @@ public sealed class PcMouse
     private bool _positionPending;
     private long _movementCount;
     private volatile bool _active;
+    private volatile bool _suspended;
     private bool _hostAvailable;
     private bool _hotkeyAvailable;
     public bool Active { get => _active; private set => _active = value; }
+    public bool Suspended => _suspended;
     public bool Connected { get { lock (_gate) return _events != null; } }
-    internal bool EdgeReady { get { lock (_gate) return _events != null && _width > 0; } }
+    internal bool EdgeReady { get { lock (_gate) return !_suspended && _events != null && _width > 0; } }
     internal double HorizontalPosition { get { lock (_gate) return _width > 1 ? (double)_x / (_width - 1) : .5; } }
     internal double VerticalPosition { get { lock (_gate) return _height > 1 ? (double)_y / (_height - 1) : .5; } }
     internal event Action? Released;
     internal event Action? SettingsChanged;
 
     internal void NotifySettingsChanged() => SettingsChanged?.Invoke();
+
+    /// <summary>Temporarily pauses PC mouse capture while Secondary Display owns the extended monitor.</summary>
+    public void SetSuspended(bool suspended)
+    {
+        if (_suspended == suspended) return;
+        _suspended = suspended;
+        if (suspended) Release();
+        SettingsChanged?.Invoke();
+    }
 
     internal void SetHostState(bool available, bool hotkeyAvailable)
     {
@@ -335,7 +346,7 @@ public sealed class PcMouse
     {
         lock (_gate)
         {
-            if (edge == PcMouseEdge.Off || _events == null || Active || (edge != PcMouseEdge.ShortcutOnly && _width == 0)) return false;
+            if (_suspended || edge == PcMouseEdge.Off || _events == null || Active || (edge != PcMouseEdge.ShortcutOnly && _width == 0)) return false;
             _edge = edge;
             _movementCount = 0;
             var r = Math.Clamp(ratio, 0, 1);

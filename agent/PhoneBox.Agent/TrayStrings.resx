@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>Return mouse to Windows (hotkey in use)</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>Secondary display mode</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>Start secondary display (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>Start secondary display</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>Stop secondary display (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>Stop secondary display</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>Extend desktop</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>Mirror main display</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>Secondary display settings…</value>
+    </data>
 </root>

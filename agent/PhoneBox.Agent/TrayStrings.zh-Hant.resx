@@ -108,4 +108,28 @@
     <data xml:space="preserve" name="pcMouseActionReturnNoHotkey">
         <value>將滑鼠返回 Windows（快捷鍵已被佔用）</value>
     </data>
+    <data name="secondaryDisplayMenu" xml:space="preserve">
+        <value>副螢幕模式</value>
+    </data>
+    <data name="secondaryDisplayStart" xml:space="preserve">
+        <value>開啟副螢幕 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStartNoHotkey" xml:space="preserve">
+        <value>開啟副螢幕</value>
+    </data>
+    <data name="secondaryDisplayStop" xml:space="preserve">
+        <value>關閉副螢幕 (Ctrl+Alt+F10)</value>
+    </data>
+    <data name="secondaryDisplayStopNoHotkey" xml:space="preserve">
+        <value>關閉副螢幕</value>
+    </data>
+    <data name="secondaryDisplayExtend" xml:space="preserve">
+        <value>延伸桌面</value>
+    </data>
+    <data name="secondaryDisplayMirror" xml:space="preserve">
+        <value>鏡像主螢幕</value>
+    </data>
+    <data name="secondaryDisplaySettings" xml:space="preserve">
+        <value>副螢幕設定…</value>
+    </data>
 </root>

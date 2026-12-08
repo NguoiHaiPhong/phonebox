@@ -77,9 +77,13 @@ public sealed partial class UsbLink(int port, string pin)
         return Allowed(method, path) ? Access.Allowed : Access.Forbidden;
     }
 
-    /// <summary>What the phone may reach over USB, including the additional native pairing, feed and mouse paths.</summary>
+    /// <summary>What the phone may reach over USB, including the additional native pairing, feed, mouse, and secondary-display paths.</summary>
     internal static bool Allowed(string method, PathString path) =>
-        Lan.AllowedOverLan(path) || (HttpMethods.IsGet(method) && (path == "/api/pair" || path == "/api/proxy" || path == "/api/pc-mouse/stream"));
+        Lan.AllowedOverLan(path)
+        || (HttpMethods.IsGet(method) && (path == "/api/pair" || path == "/api/proxy" || path == "/api/pc-mouse/stream"
+            || path == "/api/secondary-display/stream" || path == "/api/secondary-display/status"))
+        || (HttpMethods.IsPost(method) && (path == "/api/secondary-display/start" || path == "/api/secondary-display/stop"
+            || path == "/api/secondary-display/toggle" || path == "/api/secondary-display/input"));
 
     /// <summary>The key in "adb shell content query" output ("Row: 0 key=…"), or null.</summary>
     internal static string? ParseKey(string output) =>

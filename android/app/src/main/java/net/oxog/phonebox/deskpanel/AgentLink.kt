@@ -393,6 +393,17 @@ class AgentLink(private val context: Context) {
         }
     }
 
+    /** Sends a quick fire-and-forget JSON POST directly over the authenticated USB tunnel (secondary display controls/touch). */
+    internal fun usbPost(path: String, jsonBody: String): Boolean {
+        val pin = UsbKey.pin(context) ?: return false
+        if (!usbWorthTrying(pin)) return false
+        val bodyBytes = if (jsonBody.isEmpty()) ByteArray(0) else jsonBody.toByteArray(Charsets.UTF_8)
+        val ct = if (jsonBody.isEmpty()) null else "application/json"
+        val reply = usb("POST", path, 1500, bodyBytes, ct, pin = pin) ?: return false
+        runCatching { reply.body.close() }
+        return reply.code in 200..299
+    }
+
     /**
      * Forwards a request (method + path with query) to the agent over the best available route. [readTimeoutMs]: how
      * long the agent may take to answer once connected; the panel passes its own deadline (see [panelReadTimeout]).

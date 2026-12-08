@@ -68,6 +68,7 @@ class MainActivity : Activity(), SensorEventListener {
 
     private lateinit var web: WebView
     private var pcMouse: PcMouse? = null
+    private var secondaryDisplay: SecondaryDisplayView? = null
     /** False when Android could not start its WebView (#385): the activity then only shows why. */
     private val hasWeb get() = ::web.isInitialized
     private val panelLanguageTag = Regex("auto|[a-z]{2}(-[A-Za-z]{2,4})?")
@@ -441,6 +442,18 @@ class MainActivity : Activity(), SensorEventListener {
         // attempt costs a connection, and the panel's own poll still notices the computer coming back
         stream = AgentStream(link, retryMaxMs = PANEL_STREAM_RETRY_MAX_MS) { event, data ->
             markHostAnswer()   // a beat on the live stream is proof of life too
+            if (event == "state" && data.contains("\"secondaryDisplay\"")) {
+                runCatching {
+                    val sd = JSONObject(data).optJSONObject("secondaryDisplay")
+                    if (sd != null) {
+                        val active = sd.optBoolean("active", false)
+                        val mode = sd.optString("mode", "extend")
+                        val touchInput = sd.optBoolean("touchInput", true)
+                        val err = sd.optString("error", "").takeIf { it.isNotEmpty() && it != "null" }
+                        runOnUiThread { if (!destroyed) secondaryDisplay?.syncFromState(active, mode, touchInput, err) }
+                    }
+                }
+            }
             val js = "window.onAgentStream && window.onAgentStream(${JSONObject.quote(event)}, ${JSONObject.quote(data)})"
             runOnUiThread { if (!destroyed) web.evaluateJavascript(js, null) }
         }
@@ -764,6 +777,10 @@ class MainActivity : Activity(), SensorEventListener {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (secondaryDisplay?.isShowing == true) {
+            secondaryDisplay?.requestStop()
+            return
+        }
         // Kiosk behaviour: Back does not leave the app, it returns to the first page.
         if (!hasWeb) return super.onBackPressed() // nothing to return to without the panel
         web.evaluateJavascript("window.onAndroidBack && window.onAndroidBack()", null)
@@ -810,6 +827,9 @@ class MainActivity : Activity(), SensorEventListener {
         pcMouse = PcMouse(this, web, link).also {
             (web.parent as ViewGroup).addView(it, ViewGroup.LayoutParams(-1, -1))
         }
+        secondaryDisplay = SecondaryDisplayView(this, link) { _ -> hideSystemUi() }.also {
+            (web.parent as ViewGroup).addView(it, ViewGroup.LayoutParams(-1, -1))
+        }
         web.evaluateJavascript("window.onAppPause && window.onAppPause(false)", null) // the panel catches up at once
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
@@ -836,6 +856,8 @@ class MainActivity : Activity(), SensorEventListener {
     }
 
     override fun onPause() {
+        secondaryDisplay?.let { it.destroy(); (it.parent as? ViewGroup)?.removeView(it) }
+        secondaryDisplay = null
         pcMouse?.let { it.stop(); (it.parent as? ViewGroup)?.removeView(it) }
         pcMouse = null
         resumed = false
@@ -1309,6 +1331,25 @@ class MainActivity : Activity(), SensorEventListener {
         /** Enables or disables lightweight live sensor streaming while the Device monitor Sensors tab is open. */
         @JavascriptInterface
         fun setDeviceSensorsWatch(key: String, enabled: Boolean) { if (ok(key)) deviceMonitor.setSensorsWatch(enabled) }
+
+        /** Starts Windows secondary display mode from the PhoneBox panel UI over USB. */
+        @JavascriptInterface
+        fun startSecondaryDisplay(key: String, mode: String) {
+            if (!ok(key)) return
+            val path = when (mode.trim().lowercase(Locale.ROOT)) {
+                "extend" -> "/api/secondary-display/start?mode=extend"
+                "mirror" -> "/api/secondary-display/start?mode=mirror"
+                else -> "/api/secondary-display/start"
+            }
+            Thread({ link.usbPost(path, "") }, "sd-start").apply { isDaemon = true; start() }
+        }
+
+        /** Stops Windows secondary display mode and returns to the PhoneBox dashboard. */
+        @JavascriptInterface
+        fun stopSecondaryDisplay(key: String) {
+            if (!ok(key)) return
+            runOnUiThread { secondaryDisplay?.requestStop() }
+        }
     }
 
     companion object {
