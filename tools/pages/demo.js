@@ -1189,6 +1189,18 @@
     }
     if ((path === '/api/secondary-display/start' || path === '/api/secondary-display/stop' || path === '/api/secondary-display/toggle') && method === 'POST')
       return json({ active: path.endsWith('/start'), ok: true });
+    if (path === '/api/phone/brightness') {
+      const c = await config();
+      if (method === 'POST') {
+        const lvl = url.searchParams.get('level');
+        const op = url.searchParams.get('op');
+        if (op === 'up') c.display.brightness = Math.min(100, (c.display.brightness ?? 70) + 10);
+        else if (op === 'down') c.display.brightness = Math.max(1, (c.display.brightness ?? 70) - 10);
+        else if (lvl === 'auto') c.display.brightness = null;
+        else if (lvl) c.display.brightness = Math.max(1, Math.min(100, parseInt(lvl, 10) || 70));
+      }
+      return json({ level: c.display?.brightness ?? null, systemLevel: 80, effective: c.display?.brightness ?? 80, connected: true });
+    }
     // Pairing over Wi-Fi: a placeholder pattern instead of real QR codes (the demo has no agent to pair with)
     if (path === '/api/pair/start' && method === 'POST') {
       const box = (label) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><rect width="29" height="29" fill="#fff"/>${

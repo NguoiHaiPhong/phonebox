@@ -324,7 +324,8 @@ public static class Shortcuts
                     break;
                 case PhoneDevices.MicCmd:
                 case PhoneDevices.DisplayCmd:
-                    PhoneDevices.Run(sc.Cmd, sc.Args);
+                case PhoneDevices.BrightnessCmd:
+                    PhoneDevices.Run(sc.Cmd, number is { } n ? n.Text : sc.Args);
                     break;
                 case "builtin:lock":
                     LockComputer();

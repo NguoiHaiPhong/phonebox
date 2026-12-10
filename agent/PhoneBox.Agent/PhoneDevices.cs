@@ -12,11 +12,13 @@ public static class PhoneDevices
 {
     public const string MicCmd = "builtin:phone-mic";
     public const string DisplayCmd = "builtin:secondary-display";
+    public const string BrightnessCmd = "builtin:phone-brightness";
 
     public static PhoneMic? Mic { get; set; }
     public static SecondaryDisplay? Display { get; set; }
+    public static PhoneBrightness? Brightness { get; set; }
 
-    public static bool IsCommand(string? cmd) => cmd is MicCmd or DisplayCmd;
+    public static bool IsCommand(string? cmd) => cmd is MicCmd or DisplayCmd or BrightnessCmd;
 
     /// <summary>Runs one of the commands; throws with a message for the phone when it cannot.</summary>
     public static void Run(string cmd, string? args)
@@ -42,6 +44,10 @@ public static class PhoneDevices
                     case "mirror": _ = display.StartAsync("mirror"); break;
                     default: _ = display.ToggleAsync(); break;
                 }
+                break;
+            case BrightnessCmd:
+                if (Brightness is not { } brightness) throw new InvalidOperationException("phone brightness control is not available");
+                brightness.ApplyCommand(args);
                 break;
         }
     }

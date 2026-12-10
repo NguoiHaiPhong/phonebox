@@ -2551,6 +2551,7 @@ export function openOverview() {
     od.hidden = PREVIEW || !bridge?.startSecondaryDisplay;
     od.replaceChildren(icon('monitor', 'm'), t('panel.secondaryDisplay'));
   }
+  renderOverviewBrightness();
   // the phone's own Phone bridge screen (clipboard sharing with a Mac): only inside the Android app, and only when the agent
   // says it has a bridge (macOS). A Windows or Linux agent, or one from before the bridge, sends no such flag: no button.
   const ob = $('ovBridge');
@@ -2586,6 +2587,14 @@ export function closeOverview() { $('overview').hidden = true; }
 $('overview').addEventListener('click', closeOverview);
 $('ovRules').addEventListener('click', (e) => { e.stopPropagation(); toggleRulesPause(); });
 $('ovDisplay')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.startSecondaryDisplay?.(''); });
+$('ovBrightDown')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); sendPanelBrightness('op=down&step=10'); });
+$('ovBrightUp')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); sendPanelBrightness('op=up&step=10'); });
+$('ovBrightVal')?.addEventListener('click', (e) => {
+  e.stopPropagation(); haptic();
+  const cur = typeof phoneBrightnessLevel === 'number' ? phoneBrightnessLevel : (phoneBrightnessSystem ?? 100);
+  const next = cur < 25 ? '50' : cur < 65 ? '80' : cur < 95 ? '100' : phoneBrightnessLevel == null ? '20' : 'auto';
+  sendPanelBrightness(`level=${next}`);
+});
 $('ovAod').addEventListener('click', (e) => { e.stopPropagation(); haptic(); setAod(!aodOn); });
 $('nAodExit').addEventListener('click', (e) => { e.stopPropagation(); setAod(false); });
 document.body.classList.toggle('aod', aodOn);
@@ -3122,18 +3131,48 @@ export let lux = null;
 export let darkSince = 0;
 export let darkRoom = false;
 export let lastBrightness = null;
+let phoneBrightnessLevel = null;
+let phoneBrightnessSystem = null;
 
 /** 1 lux → 5 %, 10 → 37 %, 100 → 68 %, 1000+ lux → 100 % (perceived brightness is roughly logarithmic). */
 export const luxToBrightness = (l) => Math.max(0.05, Math.min(1, 0.05 + (0.95 * Math.log10(l + 1)) / 3));
 
 export function applyBrightness(force = false) {
   if (!bridge) return;
+  const manual = typeof phoneBrightnessLevel === 'number'
+    ? phoneBrightnessLevel
+    : (typeof cfg.display?.brightness === 'number' ? cfg.display.brightness : null);
   let v = -1; // the phone's own setting
   if (nightOn) v = cfg.night?.brightness ?? 0.02;
+  else if (manual != null) v = Math.max(0.01, Math.min(1, manual / 100));
   else if (cfg.display?.autoBrightness && lux != null) v = luxToBrightness(lux);
-  if (!force && lastBrightness != null && v >= 0 && lastBrightness >= 0 && Math.abs(v - lastBrightness) < 0.04) return;
+  if (!force && lastBrightness != null && v >= 0 && lastBrightness >= 0 && Math.abs(v - lastBrightness) < 0.01) return;
   lastBrightness = v;
   try { bridge.setBrightness(v); } catch (_) {}
+}
+
+function renderOverviewBrightness() {
+  const wrap = $('ovBright');
+  if (!wrap) return;
+  wrap.hidden = PREVIEW || !bridge?.setBrightness;
+  const lvl = typeof phoneBrightnessLevel === 'number'
+    ? phoneBrightnessLevel
+    : (typeof cfg.display?.brightness === 'number' ? cfg.display.brightness : null);
+  const valBtn = $('ovBrightVal');
+  if (valBtn) valBtn.textContent = lvl != null ? `☀ ${lvl}%` : (phoneBrightnessSystem != null ? `☀ ${t('s.pb.systemShort')} (${phoneBrightnessSystem}%)` : `☀ ${t('s.pb.systemShort')}`);
+}
+
+async function sendPanelBrightness(query) {
+  try {
+    const r = await fetch(`${API}/phone/brightness?${query}`, { method: 'POST', headers: PANEL_HEADERS });
+    if (r.ok) {
+      const s = await r.json();
+      phoneBrightnessLevel = typeof s.level === 'number' ? s.level : null;
+      if (typeof s.systemLevel === 'number') phoneBrightnessSystem = s.systemLevel;
+      applyBrightness(true);
+      renderOverviewBrightness();
+    }
+  } catch (_) {}
 }
 
 window.onAndroidSensor = (kind, value) => {
@@ -3470,6 +3509,17 @@ export function applyState(s, replayGen = null) {
   // the "back" event can be missed while offline; the list of active rules settles it
   if (ruleHold && Array.isArray(s.rules) && !s.rules.includes(ruleHold.rule) && Date.now() - ruleHold.at > 8000) requestBack(ruleHold.rule);
   rulesPaused = s.rulesPaused || null;
+  if (s.phoneBrightness !== undefined) {
+    const nextLvl = typeof s.phoneBrightness?.level === 'number' ? s.phoneBrightness.level : null;
+    const nextSys = typeof s.phoneBrightness?.systemLevel === 'number' ? s.phoneBrightness.systemLevel : null;
+    const changed = nextLvl !== phoneBrightnessLevel || nextSys !== phoneBrightnessSystem;
+    phoneBrightnessLevel = nextLvl;
+    if (nextSys != null) phoneBrightnessSystem = nextSys;
+    if (changed) {
+      applyBrightness(true);
+      if (!$('overview').hidden) renderOverviewBrightness();
+    }
+  }
   if (!$('overview').hidden) renderRulesBtn();
   {
     const pc = s.pc;

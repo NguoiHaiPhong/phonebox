@@ -22,11 +22,13 @@ public sealed class Tray : IHostedService
     private NotifyIcon? _icon;
     private readonly PcMouse _pcMouse;
     private readonly SecondaryDisplay _secondaryDisplay;
+    private readonly PhoneBrightness _phoneBrightness;
 
-    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, PcMouse pcMouse, SecondaryDisplay secondaryDisplay)
+    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, PcMouse pcMouse, SecondaryDisplay secondaryDisplay, PhoneBrightness phoneBrightness)
     {
         _pcMouse = pcMouse;
         _secondaryDisplay = secondaryDisplay;
+        _phoneBrightness = phoneBrightness;
         SettingsUrl = endpoint.SettingsUrl;
         _life = life;
         _adb = adb;
@@ -153,6 +155,30 @@ public sealed class Tray : IHostedService
         displayMenu.DropDownItems.Add(new ToolStripSeparator());
         displayMenu.DropDownItems.Add(displaySettings);
         menu.Items.Add(displayMenu);
+        var brightnessMenu = new ToolStripMenuItem();
+        var brightnessUp = new ToolStripMenuItem("", null, (_, _) => _phoneBrightness.Step(10));
+        var brightnessDown = new ToolStripMenuItem("", null, (_, _) => _phoneBrightness.Step(-10));
+        brightnessMenu.DropDownItems.Add(brightnessUp);
+        brightnessMenu.DropDownItems.Add(brightnessDown);
+        brightnessMenu.DropDownItems.Add(new ToolStripSeparator());
+        var brightnessPresets = new (int Level, ToolStripMenuItem Item)[]
+        {
+            (10, new ToolStripMenuItem("10%")),
+            (25, new ToolStripMenuItem("25%")),
+            (50, new ToolStripMenuItem("50%")),
+            (75, new ToolStripMenuItem("75%")),
+            (100, new ToolStripMenuItem("100%")),
+        };
+        foreach (var (lvl, item) in brightnessPresets)
+        {
+            var target = lvl;
+            item.Click += (_, _) => _phoneBrightness.Set(target);
+            brightnessMenu.DropDownItems.Add(item);
+        }
+        brightnessMenu.DropDownItems.Add(new ToolStripSeparator());
+        var brightnessSystem = new ToolStripMenuItem("", null, (_, _) => _phoneBrightness.Set(null));
+        brightnessMenu.DropDownItems.Add(brightnessSystem);
+        menu.Items.Add(brightnessMenu);
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
         menu.Opening += (_, _) =>
@@ -163,6 +189,7 @@ public sealed class Tray : IHostedService
             menu.RightToLeft = rtl;
             mouseEdge.DropDown.RightToLeft = rtl;
             displayMenu.DropDown.RightToLeft = rtl;
+            brightnessMenu.DropDown.RightToLeft = rtl;
             settings.Text = Text("settings", culture);
             openPanel.Text = Text("openPanel", culture);
             editConfig.Text = Text("editConfig", culture);
@@ -207,6 +234,14 @@ public sealed class Tray : IHostedService
                 ? Text(displayHotkey.Available ? "secondaryDisplayStop" : "secondaryDisplayStopNoHotkey", culture)
                 : Text(displayHotkey.Available ? "secondaryDisplayStart" : "secondaryDisplayStartNoHotkey", culture);
             displayAction.Enabled = _secondaryDisplay.Active || _adb.Connected;
+            var bLvl = _phoneBrightness.Level;
+            brightnessMenu.Text = bLvl is { } bv ? $"{Text("phoneBrightnessMenu", culture)} ({bv}%)" : Text("phoneBrightnessMenu", culture);
+            brightnessUp.Text = Text("phoneBrightnessUp", culture);
+            brightnessDown.Text = Text("phoneBrightnessDown", culture);
+            brightnessSystem.Text = Text("phoneBrightnessSystem", culture);
+            brightnessSystem.Checked = bLvl is null;
+            foreach (var (lvl, item) in brightnessPresets)
+                item.Checked = bLvl == lvl;
             quit.Text = Text("quit", culture);
             status.Text = _adb.Connected
                 ? string.Format(culture, Text("connected", culture), _adb.Devices)

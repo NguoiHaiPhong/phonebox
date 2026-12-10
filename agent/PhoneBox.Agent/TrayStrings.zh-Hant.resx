@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>副螢幕設定…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>裝置螢幕亮度</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>調亮 (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>調暗 (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>跟隨系統預設</value>
+    </data>
 </root>

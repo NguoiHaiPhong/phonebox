@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>サブディスプレイ設定…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>端末の画面の明るさ</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>明るく (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>暗く (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>システム既定</value>
+    </data>
 </root>

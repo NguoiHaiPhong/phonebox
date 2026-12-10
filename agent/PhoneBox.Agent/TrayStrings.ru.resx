@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Настройки второго экрана…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Яркость экрана устройства</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Ярче (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Темнее (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>По умолчанию системы</value>
+    </data>
 </root>

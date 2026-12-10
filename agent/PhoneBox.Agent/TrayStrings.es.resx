@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Ajustes de pantalla secundaria…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Brillo de pantalla del teléfono</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Más brillo (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Menos brillo (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Predeterminado del sistema</value>
+    </data>
 </root>

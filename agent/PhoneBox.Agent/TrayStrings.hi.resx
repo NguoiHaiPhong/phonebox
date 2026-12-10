@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>सेकेंडरी डिस्प्ले सेटिंग्स…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>फ़ोन स्क्रीन की चमक</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>अधिक चमकीला (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>कम चमकीला (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>सिस्टम डिफ़ॉल्ट</value>
+    </data>
 </root>

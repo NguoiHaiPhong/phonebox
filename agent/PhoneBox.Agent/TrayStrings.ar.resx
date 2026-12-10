@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>إعدادات الشاشة الثانوية…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>سطوع شاشة الهاتف</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>أكثر سطوعًا (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>أقل سطوعًا (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>افتراضي النظام</value>
+    </data>
 </root>

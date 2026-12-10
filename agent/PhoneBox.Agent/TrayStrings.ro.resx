@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Setări ecran secundar…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Luminozitate ecran telefon</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Mai luminos (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Mai întunecat (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Implicit sistem</value>
+    </data>
 </root>

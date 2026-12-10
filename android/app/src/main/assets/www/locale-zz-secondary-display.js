@@ -43,7 +43,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "No virtual display driver (Extend needs Parsec VDD or a 2nd monitor)",
       "s.sd.customResNote": "Tip: run enable-1024x600-vdd.cmd once as Admin to add exact 1024×600 to Parsec VDD; otherwise 1280×720 is used.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 is used by another program",
-      "panel.secondaryDisplay": "Secondary display"
+      "panel.secondaryDisplay": "Secondary display",
+      "s.pb.title": "Phone screen brightness",
+      "s.pb.hint": "Adjust the Android device screen brightness live from your PC (applies to PhoneBox, Secondary display, and Android system brightness over USB).",
+      "s.pb.level": "Brightness level",
+      "s.pb.system": "System default",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Synced over USB",
+      "s.pb.waiting": "Applied when connected"
     }
   },
   "vi": {
@@ -75,7 +82,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Chưa có driver màn hình ảo (Extend cần Parsec VDD hoặc màn hình thứ 2)",
       "s.sd.customResNote": "Mẹo: chạy enable-1024x600-vdd.cmd 1 lần bằng quyền Admin để thêm đúng mode 1024×600 cho Parsec VDD; nếu chưa thêm sẽ tự dùng 1280×720.",
       "s.sd.hotkeyInUse": "Phím tắt Ctrl+Alt+F10 đang bị phần mềm khác chiếm",
-      "panel.secondaryDisplay": "Màn hình phụ"
+      "panel.secondaryDisplay": "Màn hình phụ",
+      "s.pb.title": "Độ sáng màn hình thiết bị",
+      "s.pb.hint": "Chỉnh độ sáng màn hình thiết bị Android trực tiếp từ PC (áp dụng ngay cho PhoneBox, Màn hình phụ và độ sáng hệ thống Android qua USB).",
+      "s.pb.level": "Mức độ sáng",
+      "s.pb.system": "Mặc định hệ thống",
+      "s.pb.systemShort": "Tự động",
+      "s.pb.connected": "Đang đồng bộ qua USB",
+      "s.pb.waiting": "Sẽ áp dụng khi kết nối"
     }
   },
   "ar": {
@@ -107,7 +121,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "لا يوجد برنامج عرض افتراضي",
       "s.sd.customResNote": "تلميح: شغّل enable-1024x600-vdd.cmd كمسؤول لإضافة دقة 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 مستخدم بواسطة برنامج آخر",
-      "panel.secondaryDisplay": "شاشة ثانوية"
+      "panel.secondaryDisplay": "شاشة ثانوية",
+      "s.pb.title": "سطوع شاشة الهاتف",
+      "s.pb.hint": "اضبط سطوع شاشة جهاز Android مباشرة من الكمبيوتر (ينطبق على PhoneBox والشاشة الثانوية وسطوع النظام عبر USB).",
+      "s.pb.level": "مستوى السطوع",
+      "s.pb.system": "افتراضي النظام",
+      "s.pb.systemShort": "تلقائي",
+      "s.pb.connected": "متزامن عبر USB",
+      "s.pb.waiting": "يُطبّق عند الاتصال"
     }
   },
   "cs": {
@@ -139,7 +160,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Chybí ovladač virtuálního displeje",
       "s.sd.customResNote": "Tip: spusťte enable-1024x600-vdd.cmd jako správce pro přesných 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 používá jiný program",
-      "panel.secondaryDisplay": "Druhý displej"
+      "panel.secondaryDisplay": "Druhý displej",
+      "s.pb.title": "Jas obrazovky telefonu",
+      "s.pb.hint": "Upravujte jas obrazovky zařízení Android živě z PC (platí pro PhoneBox, druhý displej i systémový jas přes USB).",
+      "s.pb.level": "Úroveň jasu",
+      "s.pb.system": "Výchozí systému",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Synchronizováno přes USB",
+      "s.pb.waiting": "Použije se po připojení"
     }
   },
   "de": {
@@ -171,7 +199,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Kein virtueller Anzeigetreiber",
       "s.sd.customResNote": "Tipp: enable-1024x600-vdd.cmd einmal als Admin für natives 1024×600 ausführen.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 wird bereits verwendet",
-      "panel.secondaryDisplay": "Zweitbildschirm"
+      "panel.secondaryDisplay": "Zweitbildschirm",
+      "s.pb.title": "Telefon-Bildschirmhelligkeit",
+      "s.pb.hint": "Passen Sie die Bildschirmhelligkeit des Android-Geräts live vom PC aus an (für PhoneBox, Zweitbildschirm und Systemhelligkeit per USB).",
+      "s.pb.level": "Helligkeitsstufe",
+      "s.pb.system": "Systemstandard",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Über USB synchronisiert",
+      "s.pb.waiting": "Wird bei Verbindung angewendet"
     }
   },
   "el": {
@@ -203,7 +238,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Δεν υπάρχει εικονικός οδηγός οθόνης",
       "s.sd.customResNote": "Συμβουλή: εκτελέστε το enable-1024x600-vdd.cmd ως διαχειριστής για 1024×600.",
       "s.sd.hotkeyInUse": "Το Ctrl+Alt+F10 χρησιμοποιείται αλλού",
-      "panel.secondaryDisplay": "Δεύτερη οθόνη"
+      "panel.secondaryDisplay": "Δεύτερη οθόνη",
+      "s.pb.title": "Φωτεινότητα οθόνης συσκευής",
+      "s.pb.hint": "Ρυθμίστε ζωντανά τη φωτεινότητα της οθόνης Android από το PC (ισχύει για PhoneBox, δεύτερη οθόνη και σύστημα μέσω USB).",
+      "s.pb.level": "Επίπεδο φωτεινότητας",
+      "s.pb.system": "Προεπιλογή συστήματος",
+      "s.pb.systemShort": "Αυτόματο",
+      "s.pb.connected": "Συγχρονισμένο μέσω USB",
+      "s.pb.waiting": "Εφαρμόζεται κατά τη σύνδεση"
     }
   },
   "es": {
@@ -235,7 +277,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Sin controlador de pantalla virtual",
       "s.sd.customResNote": "Consejo: ejecuta enable-1024x600-vdd.cmd como Admin para añadir 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 está en uso por otro programa",
-      "panel.secondaryDisplay": "Pantalla secundaria"
+      "panel.secondaryDisplay": "Pantalla secundaria",
+      "s.pb.title": "Brillo de pantalla del dispositivo",
+      "s.pb.hint": "Ajusta en vivo el brillo de la pantalla Android desde el PC (aplica a PhoneBox, pantalla secundaria y brillo del sistema por USB).",
+      "s.pb.level": "Nivel de brillo",
+      "s.pb.system": "Predeterminado del sistema",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Sincronizado por USB",
+      "s.pb.waiting": "Se aplica al conectar"
     }
   },
   "fr": {
@@ -267,7 +316,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Aucun pilote d’écran virtuel",
       "s.sd.customResNote": "Astuce : lancez enable-1024x600-vdd.cmd en Admin pour le 1024×600 natif.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 est utilisé par un autre programme",
-      "panel.secondaryDisplay": "Écran secondaire"
+      "panel.secondaryDisplay": "Écran secondaire",
+      "s.pb.title": "Luminosité de l’écran de l’appareil",
+      "s.pb.hint": "Réglez en direct la luminosité de l’écran Android depuis le PC (s’applique à PhoneBox, à l’écran secondaire et au système via USB).",
+      "s.pb.level": "Niveau de luminosité",
+      "s.pb.system": "Par défaut du système",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Synchronisé via USB",
+      "s.pb.waiting": "Appliqué à la connexion"
     }
   },
   "hi": {
@@ -299,7 +355,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "वर्चुअल डिस्प्ले ड्राइवर नहीं मिला",
       "s.sd.customResNote": "टिप: 1024×600 जोड़ने के लिए enable-1024x600-vdd.cmd को Admin के रूप में चलाएँ।",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 किसी अन्य प्रोग्राम द्वारा उपयोग में है",
-      "panel.secondaryDisplay": "सेकेंडरी डिस्प्ले"
+      "panel.secondaryDisplay": "सेकेंडरी डिस्प्ले",
+      "s.pb.title": "फ़ोन स्क्रीन की चमक",
+      "s.pb.hint": "PC से Android डिवाइस की स्क्रीन की चमक लाइव नियंत्रित करें (PhoneBox, सेकेंडरी डिस्प्ले और USB द्वारा सिस्टम चमक पर लागू)।",
+      "s.pb.level": "चमक स्तर",
+      "s.pb.system": "सिस्टम डिफ़ॉल्ट",
+      "s.pb.systemShort": "ऑटो",
+      "s.pb.connected": "USB से सिंक",
+      "s.pb.waiting": "कनेक्ट होने पर लागू"
     }
   },
   "id": {
@@ -331,7 +394,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Driver layar virtual tidak ditemukan",
       "s.sd.customResNote": "Tips: jalankan enable-1024x600-vdd.cmd sebagai Admin untuk 1024×600 asli.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 dipakai program lain",
-      "panel.secondaryDisplay": "Layar sekunder"
+      "panel.secondaryDisplay": "Layar sekunder",
+      "s.pb.title": "Kecerahan layar perangkat",
+      "s.pb.hint": "Atur kecerahan layar perangkat Android langsung dari PC (berlaku untuk PhoneBox, layar sekunder, dan kecerahan sistem via USB).",
+      "s.pb.level": "Tingkat kecerahan",
+      "s.pb.system": "Default sistem",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Tersinkron via USB",
+      "s.pb.waiting": "Diterapkan saat terhubung"
     }
   },
   "it": {
@@ -363,7 +433,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Nessun driver schermo virtuale",
       "s.sd.customResNote": "Suggerimento: esegui enable-1024x600-vdd.cmd come Admin per 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 è già in uso",
-      "panel.secondaryDisplay": "Schermo secondario"
+      "panel.secondaryDisplay": "Schermo secondario",
+      "s.pb.title": "Luminosità schermo dispositivo",
+      "s.pb.hint": "Regola in diretta la luminosità dello schermo Android dal PC (vale per PhoneBox, schermo secondario e luminosità di sistema via USB).",
+      "s.pb.level": "Livello di luminosità",
+      "s.pb.system": "Predefinito di sistema",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Sincronizzato via USB",
+      "s.pb.waiting": "Applicato alla connessione"
     }
   },
   "ja": {
@@ -395,7 +472,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "仮想ディスプレイドライバー未検出",
       "s.sd.customResNote": "ヒント: enable-1024x600-vdd.cmd を管理者実行すると1024×600を追加できます。",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 は他のアプリが使用中です",
-      "panel.secondaryDisplay": "サブディスプレイ"
+      "panel.secondaryDisplay": "サブディスプレイ",
+      "s.pb.title": "端末の画面の明るさ",
+      "s.pb.hint": "PCからAndroid端末の画面輝度をリアルタイム調整します（PhoneBox、サブディスプレイ、USB経由のシステム輝度に反映）。",
+      "s.pb.level": "明るさレベル",
+      "s.pb.system": "システム既定",
+      "s.pb.systemShort": "自動",
+      "s.pb.connected": "USB経由で同期中",
+      "s.pb.waiting": "接続時に適用"
     }
   },
   "ko": {
@@ -427,7 +511,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "가상 디스플레이 드라이버 없음",
       "s.sd.customResNote": "팁: 관리자 권한으로 enable-1024x600-vdd.cmd 실행 시 1024×600을 추가합니다.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10은 다른 프로그램이 사용 중입니다",
-      "panel.secondaryDisplay": "보조 디스플레이"
+      "panel.secondaryDisplay": "보조 디스플레이",
+      "s.pb.title": "기기 화면 밝기",
+      "s.pb.hint": "PC에서 Android 기기의 화면 밝기를 실시간으로 조절합니다(PhoneBox, 보조 디스플레이 및 USB 시스템 밝기에 적용).",
+      "s.pb.level": "밝기 수준",
+      "s.pb.system": "시스템 기본값",
+      "s.pb.systemShort": "자동",
+      "s.pb.connected": "USB로 동기화됨",
+      "s.pb.waiting": "연결 시 적용"
     }
   },
   "nl": {
@@ -459,7 +550,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Geen virtuele beeldschermdriver",
       "s.sd.customResNote": "Tip: voer enable-1024x600-vdd.cmd als Admin uit voor exact 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 is al in gebruik",
-      "panel.secondaryDisplay": "Tweede scherm"
+      "panel.secondaryDisplay": "Tweede scherm",
+      "s.pb.title": "Schermhelderheid apparaat",
+      "s.pb.hint": "Pas de schermhelderheid van het Android-apparaat live aan vanaf de pc (voor PhoneBox, tweede scherm en systeemhelderheid via USB).",
+      "s.pb.level": "Helderheidsniveau",
+      "s.pb.system": "Systeemstandaard",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Gesynchroniseerd via USB",
+      "s.pb.waiting": "Toegepast bij verbinding"
     }
   },
   "pl": {
@@ -491,7 +589,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Brak sterownika ekranu wirtualnego",
       "s.sd.customResNote": "Wskazówka: uruchom enable-1024x600-vdd.cmd jako Admin dla 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 jest zajęty przez inny program",
-      "panel.secondaryDisplay": "Drugi ekran"
+      "panel.secondaryDisplay": "Drugi ekran",
+      "s.pb.title": "Jasność ekranu urządzenia",
+      "s.pb.hint": "Reguluj na żywo jasność ekranu Androida z komputera (dla PhoneBox, drugiego ekranu i jasności systemowej przez USB).",
+      "s.pb.level": "Poziom jasności",
+      "s.pb.system": "Domyślne systemu",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Zsynchronizowano przez USB",
+      "s.pb.waiting": "Zastosowane po połączeniu"
     }
   },
   "pt": {
@@ -523,7 +628,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Sem controlador de ecrã virtual",
       "s.sd.customResNote": "Dica: execute enable-1024x600-vdd.cmd como Admin para 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 está em uso por outro programa",
-      "panel.secondaryDisplay": "Ecrã secundário"
+      "panel.secondaryDisplay": "Ecrã secundário",
+      "s.pb.title": "Brilho do ecrã do dispositivo",
+      "s.pb.hint": "Ajuste em direto o brilho do ecrã Android a partir do PC (aplica-se ao PhoneBox, ecrã secundário e sistema via USB).",
+      "s.pb.level": "Nível de brilho",
+      "s.pb.system": "Predefinição do sistema",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Sincronizado via USB",
+      "s.pb.waiting": "Aplicado ao ligar"
     }
   },
   "pt-BR": {
@@ -555,7 +667,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Sem driver de tela virtual",
       "s.sd.customResNote": "Dica: execute enable-1024x600-vdd.cmd como Admin para 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 está em uso por outro programa",
-      "panel.secondaryDisplay": "Tela secundária"
+      "panel.secondaryDisplay": "Tela secundária",
+      "s.pb.title": "Brilho da tela do dispositivo",
+      "s.pb.hint": "Ajuste ao vivo o brilho da tela Android pelo PC (aplica-se ao PhoneBox, tela secundária e brilho do sistema via USB).",
+      "s.pb.level": "Nível de brilho",
+      "s.pb.system": "Padrão do sistema",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Sincronizado via USB",
+      "s.pb.waiting": "Aplicado ao conectar"
     }
   },
   "ro": {
@@ -587,7 +706,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Lipsește driverul de ecran virtual",
       "s.sd.customResNote": "Sfat: rulează enable-1024x600-vdd.cmd ca Admin pentru 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 este folosit de alt program",
-      "panel.secondaryDisplay": "Ecran secundar"
+      "panel.secondaryDisplay": "Ecran secundar",
+      "s.pb.title": "Luminozitate ecran dispozitiv",
+      "s.pb.hint": "Reglează live luminozitatea ecranului Android de pe PC (se aplică pentru PhoneBox, ecran secundar și sistem prin USB).",
+      "s.pb.level": "Nivel luminozitate",
+      "s.pb.system": "Implicit sistem",
+      "s.pb.systemShort": "Auto",
+      "s.pb.connected": "Sincronizat prin USB",
+      "s.pb.waiting": "Aplicat la conectare"
     }
   },
   "ru": {
@@ -619,7 +745,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Драйвер виртуального экрана не найден",
       "s.sd.customResNote": "Совет: запустите enable-1024x600-vdd.cmd от имени Admin для 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 занято другой программой",
-      "panel.secondaryDisplay": "Второй экран"
+      "panel.secondaryDisplay": "Второй экран",
+      "s.pb.title": "Яркость экрана устройства",
+      "s.pb.hint": "Регулируйте яркость экрана Android в реальном времени с ПК (применяется к PhoneBox, второму экрану и системе по USB).",
+      "s.pb.level": "Уровень яркости",
+      "s.pb.system": "По умолчанию системы",
+      "s.pb.systemShort": "Авто",
+      "s.pb.connected": "Синхронизировано по USB",
+      "s.pb.waiting": "Применится при подключении"
     }
   },
   "th": {
@@ -651,7 +784,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "ไม่พบไดรเวอร์หน้าจอเสมือน",
       "s.sd.customResNote": "คำแนะนำ: รัน enable-1024x600-vdd.cmd แบบ Admin เพื่อเพิ่ม 1024×600",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 ถูกใช้งานโดยโปรแกรมอื่น",
-      "panel.secondaryDisplay": "หน้าจอเสริม"
+      "panel.secondaryDisplay": "หน้าจอเสริม",
+      "s.pb.title": "ความสว่างหน้าจออุปกรณ์",
+      "s.pb.hint": "ปรับความสว่างหน้าจออุปกรณ์ Android แบบเรียลไทม์จาก PC (ใช้กับ PhoneBox หน้าจอเสริม และความสว่างระบบผ่าน USB)",
+      "s.pb.level": "ระดับความสว่าง",
+      "s.pb.system": "ค่าเริ่มต้นของระบบ",
+      "s.pb.systemShort": "อัตโนมัติ",
+      "s.pb.connected": "ซิงค์ผ่าน USB แล้ว",
+      "s.pb.waiting": "ใช้เมื่อเชื่อมต่อ"
     }
   },
   "tr": {
@@ -683,7 +823,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Sanal ekran sürücüsü yok",
       "s.sd.customResNote": "İpucu: 1024×600 için enable-1024x600-vdd.cmd dosyasını Yönetici olarak çalıştırın.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 başka bir program tarafından kullanılıyor",
-      "panel.secondaryDisplay": "İkincil ekran"
+      "panel.secondaryDisplay": "İkincil ekran",
+      "s.pb.title": "Cihaz ekran parlaklığı",
+      "s.pb.hint": "Android cihazın ekran parlaklığını PC’den canlı ayarlayın (PhoneBox, ikincil ekran ve USB üzerinden sistem parlaklığına uygulanır).",
+      "s.pb.level": "Parlaklık düzeyi",
+      "s.pb.system": "Sistem varsayılanı",
+      "s.pb.systemShort": "Oto",
+      "s.pb.connected": "USB üzerinden eşitlendi",
+      "s.pb.waiting": "Bağlandığında uygulanır"
     }
   },
   "uk": {
@@ -715,7 +862,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "Драйвер віртуального екрана не знайдено",
       "s.sd.customResNote": "Порада: запустіть enable-1024x600-vdd.cmd від Admin для 1024×600.",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 використовується іншою програмою",
-      "panel.secondaryDisplay": "Другий екран"
+      "panel.secondaryDisplay": "Другий екран",
+      "s.pb.title": "Яскравість екрана пристрою",
+      "s.pb.hint": "Регулюйте яскравість екрана Android наживо з ПК (застосовується до PhoneBox, другого екрана та системи через USB).",
+      "s.pb.level": "Рівень яскравості",
+      "s.pb.system": "За замовчуванням системи",
+      "s.pb.systemShort": "Авто",
+      "s.pb.connected": "Синхронізовано через USB",
+      "s.pb.waiting": "Застосується після підключення"
     }
   },
   "zh": {
@@ -747,7 +901,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "未检测到虚拟显示器驱动",
       "s.sd.customResNote": "提示：以管理员身份运行一次 enable-1024x600-vdd.cmd 即可添加原生 1024×600。",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 已被其他程序占用",
-      "panel.secondaryDisplay": "副屏显示"
+      "panel.secondaryDisplay": "副屏显示",
+      "s.pb.title": "设备屏幕亮度",
+      "s.pb.hint": "从电脑实时调节 Android 设备屏幕亮度（同时应用于 PhoneBox、副屏以及通过 USB 同步系统亮度）。",
+      "s.pb.level": "亮度等级",
+      "s.pb.system": "跟随系统默认",
+      "s.pb.systemShort": "自动",
+      "s.pb.connected": "已通过 USB 同步",
+      "s.pb.waiting": "连接后生效"
     }
   },
   "zh-Hant": {
@@ -779,7 +940,14 @@ window.PhoneBoxLocaleData = Object.assign(pbSecondaryDisplayMerge(window.PhoneBo
       "s.sd.vddMissing": "找不到虛擬顯示器驅動程式",
       "s.sd.customResNote": "提示：以系統管理員執行一次 enable-1024x600-vdd.cmd 即可加入原生 1024×600。",
       "s.sd.hotkeyInUse": "Ctrl+Alt+F10 已被其他程式使用",
-      "panel.secondaryDisplay": "副螢幕顯示"
+      "panel.secondaryDisplay": "副螢幕顯示",
+      "s.pb.title": "裝置螢幕亮度",
+      "s.pb.hint": "從電腦即時調整 Android 裝置螢幕亮度（同時套用於 PhoneBox、副螢幕及透過 USB 同步系統亮度）。",
+      "s.pb.level": "亮度等級",
+      "s.pb.system": "跟隨系統預設",
+      "s.pb.systemShort": "自動",
+      "s.pb.connected": "已透過 USB 同步",
+      "s.pb.waiting": "連線後套用"
     }
   }
 }));

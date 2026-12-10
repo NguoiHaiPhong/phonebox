@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Ρυθμίσεις δεύτερης οθόνης…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Φωτεινότητα οθόνης τηλεφώνου</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Πιο φωτεινή (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Πιο σκοτεινή (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Προεπιλογή συστήματος</value>
+    </data>
 </root>

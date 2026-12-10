@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Pengaturan layar sekunder…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Kecerahan layar perangkat</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Lebih terang (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Lebih redup (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Default sistem</value>
+    </data>
 </root>

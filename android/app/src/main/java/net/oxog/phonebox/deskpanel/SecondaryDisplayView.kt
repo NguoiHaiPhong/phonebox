@@ -56,6 +56,9 @@ class SecondaryDisplayView(
     private val toolbar = LinearLayout(activity)
     private val modeBtn = TextView(activity)
     private val touchBtn = TextView(activity)
+    private val brightDownBtn = TextView(activity)
+    private val brightValBtn = TextView(activity)
+    private val brightUpBtn = TextView(activity)
     private val exitBtn = TextView(activity)
 
     private val uiHandler = Handler(Looper.getMainLooper())
@@ -73,6 +76,8 @@ class SecondaryDisplayView(
     @Volatile private var currentMode = "extend"
     @Volatile private var touchEnabledByAgent = true
     @Volatile private var touchMutedLocally = false
+    @Volatile private var brightnessLevel: Int? = null
+    @Volatile private var systemBrightnessLevel: Int? = null
     @Volatile private var forceMjpeg = false
     @Volatile private var videoWidth = 0
     @Volatile private var videoHeight = 0
@@ -167,11 +172,31 @@ class SecondaryDisplayView(
                 scheduleToolbarAutoHide()
             }
         }
+        brightDownBtn.apply {
+            styleToolButton(this, "☀ −", 0xFF334155.toInt(), dp)
+            setOnClickListener { stepBrightness(-10) }
+        }
+        brightValBtn.apply {
+            styleToolButton(this, "☀", 0xFF1E293B.toInt(), dp)
+            setOnClickListener { cycleBrightness() }
+            setOnLongClickListener {
+                applyBrightness(null)
+                true
+            }
+        }
+        brightUpBtn.apply {
+            styleToolButton(this, "+", 0xFF334155.toInt(), dp)
+            setOnClickListener { stepBrightness(10) }
+        }
 
         val sep = (6 * dp).roundToInt()
+        val tight = (3 * dp).roundToInt()
         toolbar.addView(exitBtn)
         toolbar.addView(modeBtn, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = sep })
         toolbar.addView(touchBtn, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = sep })
+        toolbar.addView(brightDownBtn, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = sep })
+        toolbar.addView(brightValBtn, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = tight })
+        toolbar.addView(brightUpBtn, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = tight })
         addView(toolbar, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply {
             topMargin = (8 * dp).roundToInt()
             rightMargin = (8 * dp).roundToInt()
@@ -211,6 +236,44 @@ class SecondaryDisplayView(
         val touchOn = touchEnabledByAgent && !touchMutedLocally
         touchBtn.text = if (touchOn) "Touch: ON" else "Touch: OFF"
         touchBtn.alpha = if (touchEnabledByAgent) 1f else 0.45f
+        val lvl = brightnessLevel
+        brightValBtn.text = if (lvl != null) "$lvl%" else (systemBrightnessLevel?.let { "Auto ($it%)" } ?: "Auto")
+    }
+
+    /** Called on the UI thread when SSE reports a brightness change from PC or shortcuts. */
+    fun syncBrightness(level: Int?, systemLevel: Int?) {
+        if (stopped) return
+        brightnessLevel = level?.coerceIn(1, 100)
+        if (systemLevel != null) systemBrightnessLevel = systemLevel.coerceIn(1, 100)
+        updateToolbarLabels()
+    }
+
+    private fun stepBrightness(delta: Int) {
+        val base = brightnessLevel ?: systemBrightnessLevel ?: 50
+        applyBrightness((base + delta).coerceIn(1, 100))
+    }
+
+    private fun cycleBrightness() {
+        val cur = brightnessLevel ?: systemBrightnessLevel ?: 100
+        val next = when {
+            cur < 25 -> 50
+            cur < 65 -> 80
+            cur < 95 -> 100
+            else -> 20
+        }
+        applyBrightness(next)
+    }
+
+    private fun applyBrightness(level: Int?) {
+        brightnessLevel = level?.coerceIn(1, 100)
+        updateToolbarLabels()
+        scheduleToolbarAutoHide()
+        val lp = activity.window.attributes
+        lp.screenBrightness = if (level == null) android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            else (level.coerceIn(1, 100) / 100f).coerceIn(0.01f, 1f)
+        activity.window.attributes = lp
+        val q = level?.toString() ?: "auto"
+        inputExecutor.execute { link.usbPost("/api/phone/brightness?level=$q", "") }
     }
 
     /** Called on the UI thread whenever the SSE state payload updates secondaryDisplay state. */

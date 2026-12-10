@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>İkincil ekran ayarları…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Telefon ekran parlaklığı</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Daha parlak (+%10)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Daha kısık (−%10)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Sistem varsayılanı</value>
+    </data>
 </root>

@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>ตั้งค่าหน้าจอเสริม…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>ความสว่างหน้าจออุปกรณ์</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>สว่างขึ้น (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>มืดลง (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>ค่าเริ่มต้นของระบบ</value>
+    </data>
 </root>

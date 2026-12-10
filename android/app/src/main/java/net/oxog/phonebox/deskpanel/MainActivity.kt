@@ -454,6 +454,28 @@ class MainActivity : Activity(), SensorEventListener {
                     }
                 }
             }
+            if (event == "state" && data.contains("\"phoneBrightness\"")) {
+                runCatching {
+                    val pb = JSONObject(data).optJSONObject("phoneBrightness")
+                    if (pb != null) {
+                        val lvl = if (pb.isNull("level")) null else pb.optInt("level", -1).takeIf { it in 1..100 }
+                        val sys = if (pb.isNull("systemLevel")) null else pb.optInt("systemLevel", -1).takeIf { it in 1..100 }
+                        runOnUiThread {
+                            if (destroyed) return@runOnUiThread
+                            secondaryDisplay?.syncBrightness(lvl, sys)
+                            if (secondaryDisplay?.isShowing == true) {
+                                val lp = window.attributes
+                                val target = if (lvl == null) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                                    else (lvl / 100f).coerceIn(0.01f, 1f)
+                                if (lp.screenBrightness != target) {
+                                    lp.screenBrightness = target
+                                    window.attributes = lp
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             val js = "window.onAgentStream && window.onAgentStream(${JSONObject.quote(event)}, ${JSONObject.quote(data)})"
             runOnUiThread { if (!destroyed) web.evaluateJavascript(js, null) }
         }

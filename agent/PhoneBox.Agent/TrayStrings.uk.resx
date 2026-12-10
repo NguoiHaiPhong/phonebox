@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Налаштування другого екрана…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Яскравість екрана пристрою</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Яскравіше (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Темніше (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>За замовчуванням системи</value>
+    </data>
 </root>

@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Cài đặt màn hình phụ…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Độ sáng màn hình thiết bị</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Tăng sáng (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Giảm sáng (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Mặc định hệ thống</value>
+    </data>
 </root>

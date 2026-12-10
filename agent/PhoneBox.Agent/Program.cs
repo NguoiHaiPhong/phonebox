@@ -167,6 +167,7 @@ AddMonitor<ChargeGuard>(builder.Services);
 AddMonitor<PhoneMic>(builder.Services);
 builder.Services.AddSingleton<PcMouse>();
 builder.Services.AddSingleton<SecondaryDisplay>();
+builder.Services.AddSingleton<PhoneBrightness>();
 builder.Services.AddHostedService<Tray>();
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
@@ -200,6 +201,7 @@ if (portProblem is "in-use" or "reserved")
     // the phone acts on it through a shortcut command and reads it in /api/state (see PhoneDevices)
     PhoneDevices.Mic = app.Services.GetRequiredService<PhoneMic>();
     PhoneDevices.Display = app.Services.GetRequiredService<SecondaryDisplay>();
+    PhoneDevices.Brightness = app.Services.GetRequiredService<PhoneBrightness>();
     app.Lifetime.ApplicationStopping.Register(() => app.Services.GetRequiredService<SecondaryDisplay>().Stop("shutdown"));
 }
 
@@ -509,7 +511,7 @@ app.MapGet("/api/settings", (HttpRequest req, ConfigStore cfg, HttpResponse res)
     return Results.Text(settings.ToJsonString(ConfigStore.WriteOpts), "application/json; charset=utf-8");
 });
 
-app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, PcMouse pcMouse, SecondaryDisplay secondaryDisplay, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
+app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck deck, PhotoFrame photos, CameraFeeds cameras, PcMouse pcMouse, SecondaryDisplay secondaryDisplay, PhoneBrightness phoneBrightness, ShortcutIconUploads icons, ILogger<Program> log, CancellationToken ct) =>
 {
     if (req.ContentType?.StartsWith("application/json") != true) return Results.StatusCode(415);
     using var r = new StreamReader(req.Body);
@@ -560,6 +562,7 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
     cameras.SettingsSaved();
     pcMouse.NotifySettingsChanged();
     if (secondaryDisplay.Active) _ = secondaryDisplay.ApplySettingsAsync();
+    phoneBrightness.SyncFromConfig();
     deck.ReconcileRadios(waitForGate: true);
     icons.Cleanup(() => cfg.Get().Shortcuts.Select(s => s.Id)); // drop uploads for shortcuts that got deleted
     ShortcutIcons.ClearHasIconCache();
@@ -752,6 +755,7 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true)
         cycles = Shortcuts.CycleStates(sp.GetRequiredService<ConfigStore>().Get()),
         phoneMic = sp.GetRequiredService<PhoneMic>().PhoneState(),
         secondaryDisplay = sp.GetRequiredService<SecondaryDisplay>().PhoneState(),
+        phoneBrightness = sp.GetRequiredService<PhoneBrightness>().PhoneState(),
     };
 }
 
@@ -1010,6 +1014,59 @@ app.MapPost("/api/phone/battery", (HttpRequest request, int level, bool plugged,
     ChargeGuard.Report(level, plugged, temp, source, usb);
     PhoneRegistry.SetViewport(request.Headers["X-PhoneBox-Device"].ToString(), viewWidth, viewHeight);
     return Results.Ok();
+});
+app.MapGet("/api/phone/brightness", async (PhoneBrightness brightness, CancellationToken ct) =>
+{
+    await brightness.RefreshSystemAsync(false, ct);
+    return Results.Json(brightness.Status());
+});
+app.MapPost("/api/phone/brightness", async (HttpRequest req, string? level, string? op, int? step, PhoneBrightness brightness) =>
+{
+    if (!string.IsNullOrWhiteSpace(op))
+    {
+        var delta = Math.Clamp(step ?? 10, 1, 50);
+        switch (op.Trim().ToLowerInvariant())
+        {
+            case "up": brightness.Step(delta); return Results.Json(brightness.Status());
+            case "down": brightness.Step(-delta); return Results.Json(brightness.Status());
+            case "auto" or "system" or "reset": brightness.Set(null); return Results.Json(brightness.Status());
+            default: return Results.BadRequest(new { error = "unknown brightness op" });
+        }
+    }
+    if (!string.IsNullOrWhiteSpace(level))
+    {
+        if (!PhoneBrightness.TryParseLevel(level, out var parsed))
+            return Results.BadRequest(new { error = "invalid brightness level" });
+        brightness.Set(parsed);
+        return Results.Json(brightness.Status());
+    }
+    if (req.ContentLength is > 0 and <= 1024)
+    {
+        try
+        {
+            var body = await JsonSerializer.DeserializeAsync<PhoneBrightnessRequest>(req.Body, ConfigStore.ReadOpts);
+            if (body is not null)
+            {
+                if (body.Reset) { brightness.Set(null); return Results.Json(brightness.Status()); }
+                if (!string.IsNullOrWhiteSpace(body.Op))
+                {
+                    var delta = Math.Clamp(body.Step ?? 10, 1, 50);
+                    if (body.Op.Equals("up", StringComparison.OrdinalIgnoreCase)) brightness.Step(delta);
+                    else if (body.Op.Equals("down", StringComparison.OrdinalIgnoreCase)) brightness.Step(-delta);
+                    else if (body.Op is "auto" or "system" or "reset") brightness.Set(null);
+                    else return Results.BadRequest(new { error = "unknown brightness op" });
+                    return Results.Json(brightness.Status());
+                }
+                if (body.Level is { } lvl)
+                {
+                    brightness.Set(lvl < 0 ? null : lvl);
+                    return Results.Json(brightness.Status());
+                }
+            }
+        }
+        catch (JsonException) { return Results.BadRequest(new { error = "invalid JSON" }); }
+    }
+    return Results.BadRequest(new { error = "missing level or op" });
 });
 app.MapGet("/api/charge", (ChargeGuard guard) => Results.Json(guard.Status()));
 app.MapPost("/api/charge/test", async (string action, ChargeGuard guard, ConfigStore cfg) =>

@@ -323,6 +323,8 @@ public sealed class DisplayConfig
     public bool ArtTint { get; set; } = true;
     /// <summary>Screen brightness follows the room (the phone's light sensor).</summary>
     public bool AutoBrightness { get; set; }
+    /// <summary>Manual screen brightness on the phone (1–100); null = follow the phone's own setting or auto-brightness.</summary>
+    public int? Brightness { get; set; }
     /// <summary>Show the night screen whenever the room is dark, not only at night.</summary>
     public bool NightWhenDark { get; set; }
     /// <summary>Show the night screen after the paired computer's agent has been unreachable for a while.</summary>
@@ -1072,6 +1074,24 @@ public sealed partial class ConfigStore(string path)
         return Conflict;
     }
 
+    /// <summary>Updates only display.brightness in config.json without disturbing other settings.</summary>
+    internal string? UpdateDisplayBrightness(int? level)
+    {
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            var current = Get();
+            var version = Version;
+            var json = JsonSerializer.Serialize(current, WriteOpts);
+            var copy = JsonSerializer.Deserialize<AgentConfig>(json, ReadOpts);
+            if (copy is null) return "Could not read settings";
+            copy.Display ??= new();
+            copy.Display.Brightness = PhoneBrightness.ClampNullable(level);
+            var err = Save(JsonSerializer.Serialize(copy, WriteOpts), version);
+            if (err != Conflict) return err;
+        }
+        return Conflict;
+    }
+
     /// <summary>
     /// Validates and saves the settings. Returns an error message, or null on success. With
     /// <paramref name="expectedVersion"/> (the <see cref="Version"/> the caller loaded), a save over a newer file is
@@ -1214,6 +1234,7 @@ public sealed partial class ConfigStore(string path)
         if (string.IsNullOrWhiteSpace(c.Lan.Token)) c.Lan.Token = NewToken();
         if (string.IsNullOrWhiteSpace(c.Lan.WebhookToken)) c.Lan.WebhookToken = NewToken();
         c.Night.Brightness = Math.Clamp(c.Night.Brightness, 0.01, 1);
+        c.Display.Brightness = PhoneBrightness.ClampNullable(c.Display.Brightness);
 
         c.Pages = NormalizePages(c.Pages, out var originalPageIds);
         // an exact match first; a reference with stray spaces around it still finds the page it names

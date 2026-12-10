@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Instellingen tweede scherm…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Schermhelderheid telefoon</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Helderder (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Donkerder (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Systeemstandaard</value>
+    </data>
 </root>

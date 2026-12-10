@@ -920,6 +920,23 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <div class="row" style="margin-top:6px"><button class="btn sm" id="sdToggle" data-i18n="s.sd.start">Start secondary display</button><span class="hint" id="sdState"></span></div>
       </div>
 
+      <div class="card" data-area="device" id="phoneBrightnessCard">
+        <h3 data-i18n="s.pb.title">Phone screen brightness</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.pb.hint">Adjust the Android device screen brightness live from your PC (applies to PhoneBox, Secondary display, and Android system brightness over USB).</p>
+        <div class="field" style="max-width:460px">
+          <label><span data-i18n="s.pb.level">Brightness level</span>: <b id="pbVal">—</b></label>
+          <input type="range" id="pbSlider" min="1" max="100" step="1" value="80">
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" class="btn sm pb-preset" data-pb="15">15%</button>
+          <button type="button" class="btn sm pb-preset" data-pb="40">40%</button>
+          <button type="button" class="btn sm pb-preset" data-pb="70">70%</button>
+          <button type="button" class="btn sm pb-preset" data-pb="100">100%</button>
+          <button type="button" class="btn sm" id="pbSystem" data-i18n="s.pb.system">System default</button>
+          <span class="hint" id="pbState"></span>
+        </div>
+      </div>
+
       <div class="card" data-status="night.enabled" data-area="device">
         <h3 data-i18n="s.night.title">Night mode</h3>
         <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span data-i18n="s.night.enable">Dim the screen at night and show only the clock</span></div>
@@ -3495,6 +3512,56 @@ if ($('sdToggle')) {
 }
 setInterval(renderSecondaryDisplayState, 2000);
 
+let pbDebounce = 0, pbDragging = false;
+function renderPhoneBrightnessUi(s) {
+  if (!$('pbVal')) return;
+  const lvl = typeof s.level === 'number' ? s.level : null;
+  const sys = typeof s.systemLevel === 'number' ? s.systemLevel : null;
+  const eff = lvl ?? sys ?? 80;
+  if (!pbDragging && $('pbSlider')) $('pbSlider').value = String(eff);
+  $('pbVal').textContent = lvl != null ? `${lvl}%` : (sys != null ? `${t('s.pb.system')} (${sys}%)` : t('s.pb.system'));
+  if ($('pbState')) $('pbState').textContent = s.connected ? t('s.pb.connected') : t('s.pb.waiting');
+}
+async function renderPhoneBrightnessState() {
+  if (document.hidden || !$('pbVal')) return;
+  try {
+    const s = await (await fetch('/api/phone/brightness', { cache: 'no-store' })).json();
+    renderPhoneBrightnessUi(s);
+  } catch (_) {}
+}
+async function postPhoneBrightness(query) {
+  try {
+    const r = await fetch(`/api/phone/brightness?${query}`, { method: 'POST' });
+    if (r.ok) {
+      const s = await r.json();
+      const wasClean = saved === JSON.stringify(cfg);
+      if (cfg?.display) cfg.display.brightness = typeof s.level === 'number' ? s.level : null;
+      if (s.version) cfgVersion = s.version;
+      if (wasClean) saved = JSON.stringify(cfg);
+      renderPhoneBrightnessUi(s);
+    }
+  } catch (_) {}
+}
+if ($('pbSlider')) {
+  $('pbSlider').oninput = (e) => {
+    pbDragging = true;
+    const v = parseInt(e.target.value, 10);
+    if ($('pbVal')) $('pbVal').textContent = `${v}%`;
+    clearTimeout(pbDebounce);
+    pbDebounce = setTimeout(() => postPhoneBrightness(`level=${v}`), 80);
+  };
+  $('pbSlider').onchange = (e) => {
+    pbDragging = false;
+    clearTimeout(pbDebounce);
+    postPhoneBrightness(`level=${parseInt(e.target.value, 10)}`);
+  };
+}
+document.querySelectorAll('.pb-preset').forEach((btn) => {
+  btn.onclick = () => postPhoneBrightness(`level=${btn.dataset.pb}`);
+});
+if ($('pbSystem')) $('pbSystem').onclick = () => postPhoneBrightness('level=auto');
+setInterval(renderPhoneBrightnessState, 3000);
+
 $('obsTest').onclick = async () => {
   $('obsState').textContent = 'connecting…';
   try {
@@ -4939,6 +5006,7 @@ function bindLanguage() {
     renderCharge();
     renderPcMouseState();
     renderSecondaryDisplayState();
+    renderPhoneBrightnessState();
     if (typeof queuePreview === 'function') queuePreview();
     changed();
     buildIndex({ keepView: true }); route({ keepView: true }); // a language is a new coat of paint on the same setting, not a move
@@ -5066,6 +5134,7 @@ async function loadInfo() {
     if ($('phoneMicCard')) { $('phoneMicCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPhoneMicState(); }
     if ($('pcMouseCard')) { $('pcMouseCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPcMouseState(); }
     if ($('secondaryDisplayCard')) { $('secondaryDisplayCard').hidden = osName !== 'windows'; if (osName === 'windows') renderSecondaryDisplayState(); }
+    renderPhoneBrightnessState();
     $('deviceBatteriesCard').hidden = osName !== 'windows'; // the Corsair reader is Windows only
     $('followComputerLockOption').style.display = osName === 'macos' ? '' : 'none';
     $('bridgeCard').style.display = osName === 'macos' ? '' : 'none';

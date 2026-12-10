@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Ustawienia drugiego ekranu…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Jasność ekranu telefonu</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Jaśniej (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Ciemniej (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Domyślne systemu</value>
+    </data>
 </root>

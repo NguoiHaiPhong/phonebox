@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Nastavení druhého displeje…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Jas obrazovky telefonu</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Jasnější (+10 %)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Tmavší (−10 %)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Výchozí systému</value>
+    </data>
 </root>

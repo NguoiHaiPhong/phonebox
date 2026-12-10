@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Zweitbildschirm-Einstellungen…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Telefonhelligkeit</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Heller (+10 %)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Dunkler (−10 %)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>Systemstandard</value>
+    </data>
 </root>

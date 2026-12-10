@@ -132,4 +132,16 @@
     <data name="secondaryDisplaySettings" xml:space="preserve">
         <value>Secondary display settings…</value>
     </data>
+    <data name="phoneBrightnessMenu" xml:space="preserve">
+        <value>Phone brightness</value>
+    </data>
+    <data name="phoneBrightnessUp" xml:space="preserve">
+        <value>Brighter (+10%)</value>
+    </data>
+    <data name="phoneBrightnessDown" xml:space="preserve">
+        <value>Dimmer (−10%)</value>
+    </data>
+    <data name="phoneBrightnessSystem" xml:space="preserve">
+        <value>System default</value>
+    </data>
 </root>
